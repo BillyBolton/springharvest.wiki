@@ -4,13 +4,13 @@
 
 ## Architecture
 
-## Current Limitations
-
 ## Usage
 
 ### Examples
 
 ### Pitfalls
+
+## Limitations
 
 ## Next Steps
 
