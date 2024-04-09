@@ -8,64 +8,54 @@ Although the [components submodule](https://github.com/BillyBolton/springharvest
 
 To improve the developer experience by reducing the amount of code necessary to implement CRUD functionality for a domain’s Spring Boot components, the codegen project uses code generation technologies to auto implement the Controller, Service, Mapper, Repository interfaces and/or DAOs and DTOs based on a domain's Entity model. It is the Entity model that typically dictates differences in the business logic, after all.
 
-## Limitations
-
-This codegen project is in alpha and currently under active development to provide additional and more robust features.
-
-As such, the following features are not yet supported:
-
-* Generating DTO objects
-
-* Attributes that are non-primitive objects (ie. Nested objects in an Entity)
-
-* IDs are only generated UUIDs
-
-* Business logic that 
-
-* GraphQL
-
-* Search using criteria specification search
-
-The roadmap can be viewed under the [Codegen Project](https://github.com/users/BillyBolton/projects/7) linked to this GitHub repository.
-
-Please see [next steps](#next steps) for plans to address these limitations.
-
-As a summary
-
 ## Community Context
 
 There are concerns about generating APIs based on introspecting database schemas ([ruslantalpa r/java on Reddit](https://www.reddit.com/r/java/comments/1byudbf/comment/kym3ob1/?utm_source=share&utm_medium=web3x&utm_name=web3xcss&utm_term=1&utm_content=share_button)), which is related to how this project introspects Entity models to generate code for Spring Boot components. Indeed, this coupling is an anti-pattern to the DTO pattern and could expose sensitive attributes.
-
-# Architecture
-
-## Abstracted Components
-
-## Annotation
-
-The [codegen](https://github.com/BillyBolton/springharvest/tree/main/projects/core/codegen) submodule generates Spring Boot components for RESTful APIs, with GraphQL support planned in the roadmap. At compile time, the project uses annotation processing with Java Poet to write Java files compile time based on the [components](https://github.com/BillyBolton/springharvest/tree/main/projects/core/components) submodule that 
-
-## Annotation Processing
-
 
 # Usage
 
 ## Examples
 
+### IDE Configuration
+
+### Annotation with Entity
+
+# Development
+
+## Architecture
+
+### Abstracted Components
+
+### Annotation
+
+The [codegen](https://github.com/BillyBolton/springharvest/tree/main/projects/core/codegen) submodule generates Spring Boot components for RESTful APIs, with GraphQL support planned in the roadmap. At compile time, the project uses annotation processing to identify with Java Poet to write Java files compile time based on the [components](https://github.com/BillyBolton/springharvest/tree/main/projects/core/components) submodule that 
+
+### Annotation Processing
+
+
 ## Pitfalls
 
 # Next Steps
 
-## Nested Annotations
+## Limitations
 
-## DTO
+This codegen project is in alpha and currently under active development to provide additional and more robust features.
+
+The roadmap can be viewed under the [Codegen Project](https://github.com/users/BillyBolton/projects/7) linked to this GitHub repository.
+
+As such, the following features are not yet supported:
+
+### Nested Annotations
+
+### DTO
 
 - Implement DTO 1:1 based on Entity model
 - Ability to exclude attributes in the DTO that are present in the Entity model.
 
-## Business Logic for nested entities
+### Business Logic for nested entities
 
-## Criteria Specification Search
+### Criteria Specification Search
 
-## Testing
+### Testing
 
-## GraphQL Support
+### GraphQL Support
