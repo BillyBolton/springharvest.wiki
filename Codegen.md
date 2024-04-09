@@ -16,32 +16,56 @@ These concerns are addressed with plans to support generating DTO objects based 
 
 # Usage
 
-## Examples
+## 1. Setup
 
-### IDE Configuration
+Complete the [Setup](https://github.com/BillyBolton/springharvest/wiki/Setup) guide.
 
-<details><summary>
-JetBrains IntelliJ
-</summary>
+## 2. Consume
 
-Please follow the documentation for <a href=https://www.jetbrains.com/help/idea/annotation-processors-support.html#-rsvyic_13>Configuring an annotation profile</a> in IntelliJ, ensuring that the `Enable annotation processing` setting is enabled.
-</details>
+Ingest the `dev.springharvest.codegen` dependency with the desired version into your preferred build tool.
 
-<details>
-<summary>
-Eclipse
-</summary>
-Please follow the documentation for Eclipse JDT-APT Project <a href=https://eclipse.dev/jdt/apt/index.php>here</a>.
-</details>
+**Maven**
+```xml
+<dependency>
+  <groupId>dev.springharvest</groupId>
+  <artifactId>codegen</artifactId>
+  <version>${version}</version>
+</dependency>
+```
+**Gradle**
+```groovy
+compileOnly "dev.springharvest:codegen:${version}"
+annotationProcessor "dev.springharvest:codegen:${version}"
+testAnnotationProcessor "dev.springharvest:codegen:${version}"
+compileOnly files("$buildDir/generated/sources/annotationProcessor/java/main")
+annotationProcessor files("$buildDir/generated/sources/annotationProcessor/java/main")
+```
 
-<details>
-<summary>
-VSCode
-</summary>
-Please follow the documentation for <a href=https://devblogs.microsoft.com/java/java-on-visual-studio-code-update-december-2022/#annotation-processing-support-in-gradle>Annotation processing support in Gradle</a> for VSCode.
-</details>
+## 3. Annotate
 
-### Annotation with Entity
+Annotate a domain's Entity model with the `@Harvest` annotation.
+
+### Define Annotation Properties
+
+#### `domainContextPath`
+
+#### `domainNameSingular`
+
+#### `domainNamePlural`
+
+#### `parentDomainName`
+
+### Constraints
+
+The Entity being annotated with `@Harvest` must already have the `@Entity` annotation.
+
+## 4. Clean & Build
+
+## Example
+
+The [books-catalogue-codegen](https://github.com/BillyBolton/springharvest/blob/main/projects/examples/books-catalogue-codegen/src/main/java/dev/springharvest/library/codegen/domains/authors/author/models/entities/AuthorEntity.java#L28) example can be referenced to view how the annotation is used.
+
+Please note that since this example is a nested submodule for the project repository, its `build.gradle` file consumes adjacent submodules in the project as opposed to consuming the dependencies from GitHub. As such, the `build.gradle` configuration shown in this example may need changes to be used in your own project. Please reference the [Setup](https://github.com/BillyBolton/springharvest/wiki/Setup) guide for more information.
 
 # Development
 
