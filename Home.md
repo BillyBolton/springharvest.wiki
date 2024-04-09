@@ -2,7 +2,59 @@
 
 ## Pre-Requisites
 
+This project strives to ensure all dependencies use the most current up-to-date LTS versions.
 
+<details>
+<summary>
+Docker Desktop
+</summary>
+<b>Version: </b>4.25.2 (129061)
+<br>
+<b>Documentation: </b> <a href=https://docs.docker.com>https://docs.docker.com</a>
+<br>
+<b>Instructions:</b>
+<br>
+</details>
+
+<details>
+<summary>
+Java
+</summary>
+<b>Version: </b>21.+
+<br>
+<b>Documentation: </b> <a href=></a>
+<br>
+<b>Instructions:</b><br>
+
+Ensure Java with correct version is sourced by configuring your preferred IDE and/or manually in your computer settings.
+
+</details>
+
+## Helpful & Optional Tools
+
+<details>
+<summary>
+DBeaver
+</summary>
+</details>
+
+<details>
+<summary>
+Docker
+</summary>
+</details>
+
+<details>
+<summary>
+Postman
+</summary>
+</details>
+
+<details>
+<summary>
+SDKMAN
+</summary>
+</details>
 
 # Glossary
 
