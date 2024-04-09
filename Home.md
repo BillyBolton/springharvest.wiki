@@ -11,9 +11,3 @@ Fowler explained that the pattern’s main purpose is to reduce roundtrips to th
 Another benefit is the encapsulation of the serialization’s logic (the mechanism that translates the object structure and data to a specific format that can be stored and transferred). It provides a single point of change in the serialization nuances. It also decouples the domain models from the presentation layer, allowing both to change independently.
 
 </details>
-
-# Sections
-
-## Components
-
-## Codegen
