@@ -30,7 +30,7 @@ Ensure Java with correct version is sourced by configuring your preferred IDE an
 
 </details>
 
-## Helpful & Optional Tools
+## Optional Development Tools
 
 <details>
 <summary>
