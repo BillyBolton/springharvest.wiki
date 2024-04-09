@@ -27,20 +27,13 @@ Java
 Ensure Java with correct version is sourced by configuring your preferred IDE and/or manually in your computer settings.
 </details>
 
-<details>
-<summary>
-Secrets
-</summary>
-<b>Instructions:</b>
-<br>
-</details>
-
-# IDE Configuration
+## IDE Configuration
 
 <details><summary>
 JetBrains IntelliJ
 </summary>
-
+<h3>Opening Project</h3>
+<h3>Configuring Annotation Processing</h3>
 Please follow the documentation for <a href=https://www.jetbrains.com/help/idea/annotation-processors-support.html#-rsvyic_13>Configuring an annotation profile</a> in IntelliJ, ensuring that the `Enable annotation processing` setting is enabled.
 </details>
 
@@ -57,6 +50,10 @@ VSCode
 </summary>
 Please follow the documentation for <a href=https://devblogs.microsoft.com/java/java-on-visual-studio-code-update-december-2022/#annotation-processing-support-in-gradle>Annotation processing support in Gradle</a> for VSCode.
 </details>
+
+## Secrets
+
+// TODO
 
 # Development Tools (Optional)
 
