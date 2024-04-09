@@ -10,7 +10,27 @@ To improve the developer experience by reducing the amount of code necessary to 
 
 ## Limitations
 
-This codegen project is in alpha and is currently under active development to provide additional and more robust features.
+This codegen project is in alpha and currently under active development to provide additional and more robust features.
+
+As such, the following features are not yet supported:
+
+* Generating DTO objects
+
+* Attributes that are non-primitive objects (ie. Nested objects in an Entity)
+
+* IDs are only generated UUIDs
+
+* Business logic that 
+
+* GraphQL
+
+* Search using criteria specification search
+
+The roadmap can be viewed under the [Codegen Project](https://github.com/users/BillyBolton/projects/7) linked to this GitHub repository.
+
+Please see [next steps](#next steps) for plans to address these limitations.
+
+As a summary
 
 ## Community Context
 
