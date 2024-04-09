@@ -8,9 +8,13 @@ Although the [components submodule](https://github.com/BillyBolton/springharvest
 
 To improve the developer experience by reducing the amount of code necessary to implement CRUD functionality for a domain’s Spring Boot components, the codegen project uses code generation technologies to auto implement the Controller, Service, Mapper, Repository interfaces and/or DAOs and DTOs based on a domain's Entity model. It is the Entity model that typically dictates differences in the business logic, after all.
 
+## Limitations
+
+This codegen project is in alpha and is currently under active development to provide additional and more robust features.
+
 ## Community Context
 
-## Limitations
+There are concerns about generating APIs based on introspecting database schemas ([ruslantalpa r/java on Reddit](https://www.reddit.com/r/java/comments/1byudbf/comment/kym3ob1/?utm_source=share&utm_medium=web3x&utm_name=web3xcss&utm_term=1&utm_content=share_button)), which is related to how this project introspects Entity models to generate code for Spring Boot components. Indeed, this coupling is an anti-pattern to the DTO pattern and could expose sensitive attributes.
 
 # Architecture
 
