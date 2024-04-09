@@ -1,1 +1,7 @@
-Welcome to the springharvest wiki!
+# Glossary
+
+# Sections
+
+## Components
+
+## Codegen
