@@ -28,10 +28,10 @@ There are concerns about generating APIs based on introspecting database schemas
 
 ### Annotation
 
-The [codegen](https://github.com/BillyBolton/springharvest/tree/main/projects/core/codegen) submodule generates Spring Boot components for RESTful APIs, with GraphQL support planned in the roadmap. At compile time, the project uses annotation processing to identify with Java Poet to write Java files compile time based on the [components](https://github.com/BillyBolton/springharvest/tree/main/projects/core/components) submodule that 
 
 ### Annotation Processing
 
+At compile time, the project uses annotation processing to identify with Java Poet to write Java files compile time based on the [components](https://github.com/BillyBolton/springharvest/tree/main/projects/core/components) submodule that 
 
 ## Pitfalls
 
