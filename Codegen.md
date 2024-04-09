@@ -6,11 +6,13 @@ Building (RESTful) APIs in Java Spring Boot requires many of the same components
 
 Although the [components submodule](https://github.com/BillyBolton/springharvest/tree/main/projects/core/components) greatly improves a developer’s ability to quickly implement Spring Boot components with full CRUD functionality, the developer experience requires implementing and/or extending the interfaces and abstract classes that have been parameterized. This task can be tedious and reduce developer productivity.
 
-To improve the developer experience by reducing the amount of code necessary to implement CRUD functionality for a domain’s Spring Boot components, the codegen project uses code generation technologies to auto implement the Controller, Service, Mapper, Repository interfaces and/or DAOs and DTOs based on a domain's Entity model. It is the Entity model that typically dictates differences in the business logic, after all.
+To improve the developer experience further by reducing the amount of code necessary to implement CRUD functionality for a domain’s Spring Boot components, the codegen project uses code generation technologies to auto implement the Controller, Service, Mapper, Repository interfaces and/or DAOs and DTOs based on a domain's Entity model. It is the Entity model that typically dictates differences in the business logic, after all.
 
-## Community Context
+## Community Considerations
 
 There are concerns about generating APIs based on introspecting database schemas ([ruslantalpa r/java on Reddit](https://www.reddit.com/r/java/comments/1byudbf/comment/kym3ob1/?utm_source=share&utm_medium=web3x&utm_name=web3xcss&utm_term=1&utm_content=share_button)), which is related to how this project introspects Entity models to generate code for Spring Boot components. Indeed, this coupling is an anti-pattern to the DTO pattern and could expose sensitive attributes.
+
+These concerns are addressed with plans to support generating DTO objects based on the Entity model in ways that can exclude sensitive properties. There will also be support for providing DTO objects to the code generator thereby giving full granular control to the developer. Please see [##Next-Steps](##DTO) for more information.
 
 # Usage
 
@@ -26,6 +28,8 @@ There are concerns about generating APIs based on introspecting database schemas
 
 ### Abstracted Components
 
+
+
 ### Annotation
 
 
@@ -37,25 +41,23 @@ At compile time, the project uses annotation processing to identify with Java Po
 
 # Next Steps
 
-## Limitations
-
 This codegen project is in alpha and currently under active development to provide additional and more robust features.
 
 The roadmap can be viewed under the [Codegen Project](https://github.com/users/BillyBolton/projects/7) linked to this GitHub repository.
 
 As such, the following features are not yet supported:
 
-### Nested Annotations
+## Nested Annotations
 
-### DTO
+## DTO
 
 - Implement DTO 1:1 based on Entity model
 - Ability to exclude attributes in the DTO that are present in the Entity model.
 
-### Business Logic for nested entities
+## Business Logic for nested entities
 
-### Criteria Specification Search
+## Criteria Specification Search
 
-### Testing
+## Testing
 
-### GraphQL Support
+## GraphQL Support
