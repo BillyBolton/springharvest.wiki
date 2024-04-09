@@ -45,7 +45,7 @@ annotationProcessor files("$buildDir/generated/sources/annotationProcessor/java/
 
 Annotate a domain's Entity model with the `@Harvest` annotation and set the applicable values for `domainContextPath`, `domainNameSingular`, `domainNamePlural`, and `parentDomainName`.
 
-See [Development](###annotation) documentation for more information.
+See [Development](#development) documentation for more information.
 
 ### Constraints
 
