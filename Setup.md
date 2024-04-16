@@ -6,12 +6,22 @@ This project strives to ensure all dependencies use the most current up-to-date 
 <summary>
 Docker Desktop
 </summary>
-<b>Version: </b>4.25.2 (129061)
-<br>
-<b>Documentation: </b> <a href=https://docs.docker.com>https://docs.docker.com</a>
-<br>
-<b>Instructions:</b>
-<br>
+
+<tr>
+<th>Version</th>
+<th>Documentation Source</th>
+<th>Instructions</th>
+</tr>
+
+<tr>
+<td>4.25.2 (129061)</td>
+<td><a href=https://docs.docker.com>https://docs.docker.com</a></td>
+
+<td>
+This project uses <a href=https://www.liquibase.com>Liquibase</a> to track the database changelogs used in the examples submodules, while populating test data for automated and manual testing. As such, please ensure Docker is running in the background by opening Docker Desktop. You may notice Liquibase fails at start up, otherwise.
+</td>
+
+</tr>
 </details>
 
 <details>
@@ -34,7 +44,7 @@ JetBrains IntelliJ
 </summary>
 <h3>Opening Project</h3>
 <h3>Configuring Annotation Processing</h3>
-Please follow the documentation for <a href=https://www.jetbrains.com/help/idea/annotation-processors-support.html#-rsvyic_13>Configuring an annotation profile</a> in IntelliJ, ensuring that the `Enable annotation processing` setting is enabled.
+Please follow the documentation for <a href=https://www.jetbrains.com/help/idea/annotation-processors-support.html#-rsvyic_13>Configuring an annotation profile</a> in IntelliJ, ensuring that the <code>Enable annotation processing</code> setting is enabled.
 </details>
 
 <details>
@@ -53,7 +63,81 @@ Please follow the documentation for <a href=https://devblogs.microsoft.com/java/
 
 ## Secrets
 
-// TODO
+The root directory has a file called `secrets-TEMPLATE.gradle` that stores they key-value that Gradle will use to source private dependencies and running CI/CD processes like Sonar Cloud scanning.
+
+### Using Secrets Locally
+
+To populate these secrets:
+
+1. Duplicate the `secrets-TEMPLATE.gradle` file and rename it to `secrets.gradle`. (The `secrets.gradle` file is included in `.gitignore`.)
+
+2. Replace all respective values. You may reference secret configuration for the respective services below.
+
+<details>
+<summary>
+Github
+</summary>
+
+Complete the steps for <a href=https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-personal-access-token-classic>"Creating a personal access token (classic)"</a>, ensuring that it has <code>read packages</code> permission selected.
+
+<table>
+<tr>
+<th>Key</th>
+<th>Example Value</th>
+<th>Description</th>
+</tr>
+
+<tr>
+<td>GPR_USER</td>
+<td><code>"Jane Doe"</code></td>
+<td>Github Username</td>
+</tr>
+
+<tr>
+<td>GPR_KEY</td>
+<td><code>"ghp_xXxxxXXXxXxxxxXxXXXXxxxxXxXxXXXxXxXX"</code></td>
+<td>Github Access Token</td>
+</tr>
+
+</table>
+
+</details>
+
+<details>
+<summary>
+Sonar
+</summary>
+
+Forking this project will not fork other CI/CD processes that use third-party tools & services, like Sonar Cloud. Contributors are free to use whichever tooling they'd like in their forked repository. As such, explaining steps to replicate the GitHub Actions in this repository to work in your own forked repository is out-of-scope for this document. If you would like to use Sonar Cloud locally, however, please reference the Sonar Cloud setup documentation <a href=https://github.com/SonarSource/sonarcloud-github-action>here</a> and populate the secrets below in your <code>secrets.gradle</code> file.
+
+<table>
+<tr>
+<th>Key</th>
+<th>Example Value</th>
+<th>Description</th>
+</tr>
+
+<tr>
+<td>SONAR_ORGANIZATION</td>
+<td><code>"MyOrganization"</code></td>
+<td>Your GitHub organization or username.</td>
+</tr>
+
+<tr>
+<td>SONAR_PROJECT_KEY</td>
+<td><code>"MyOrganization_springharvest"</code></td>
+<td>Your organization's Sonar Cloud project name.</td>
+</tr>
+
+<tr>
+<td>SONAR_TOKEN</td>
+<td><code>"ghp_xXxxxXXXxXxxxxXxXXXXxxxxXxXxXXXxXxXX"</code></td>
+<td>Your secure Sonar Cloud token that is associated with your personal or organization configured Sonar project.</td>
+</tr>
+
+</table>
+
+</details>
 
 # Development Tools (Optional)
 
