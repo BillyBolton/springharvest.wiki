@@ -7,6 +7,7 @@ This project strives to ensure all dependencies use the most current up-to-date 
 Docker Desktop
 </summary>
 
+<table>
 <tr>
 <th>Version</th>
 <th>Documentation Source</th>
@@ -22,19 +23,29 @@ This project uses <a href=https://www.liquibase.com>Liquibase</a> to track the d
 </td>
 
 </tr>
+</table>
 </details>
 
 <details>
 <summary>
 Java
 </summary>
-<b>Version: </b>21.+
-<br>
-<b>Documentation: </b> <a href=></a>
-<br>
-<b>Instructions:</b>
-<br>
+
+
+<table>
+<tr>
+<th>Version</th>
+<th>Documentation Source</th>
+<th>Instructions</th>
+</tr>
+
+<tr>
+<td>21.+</td>
+<td><a href=https://docs.oracle.com/en/java/javase/21/>https://docs.oracle.com/en/java/javase/21/</a></td>
+<td>
 Ensure Java with correct version is sourced by configuring your preferred IDE and/or manually in your computer settings.
+</td>
+</table>
 </details>
 
 ## IDE Configuration
