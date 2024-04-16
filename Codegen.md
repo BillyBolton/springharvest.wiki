@@ -14,6 +14,21 @@ There are concerns about generating APIs based on introspecting database schemas
 
 These concerns are addressed with plans to support generating DTO objects based on the Entity model in ways that can exclude sensitive properties. There will also be support for providing DTO objects to the code generator thereby giving full granular control to the developer. Please see [Next-Steps](#dto) for more information.
 
+# Development
+
+## Architecture
+
+### Abstracted Components
+
+As discussed in the [Motivation](#Motivation) section of this document, components have been abstracted to make implementing domain-driven APIs with Spring Boot easy with minimal amounts of new code.
+
+In the [Codegen](https://github.com/BillyBolton/springharvest/tree/main/projects/core/codegen) submodule of this project, we take the level of abstraction even further by automatically generating the "minimal new code" that is required to implement at the concrete level of a specific domain. The abstracted components that are referenced for this generation are under the `/projects/core/components/.` submodule.
+
+### Annotation
+
+
+### Annotation Processing
+
 # Usage
 
 ## 1. Setup
@@ -58,19 +73,6 @@ The Entity being annotated with `@Harvest` must already have the `@Entity` annot
 The [books-catalogue-codegen](https://github.com/BillyBolton/springharvest/blob/main/projects/examples/books-catalogue-codegen/src/main/java/dev/springharvest/library/codegen/domains/authors/author/models/entities/AuthorEntity.java#L28) example can be referenced to view how the annotation is used.
 
 Please note that since this example is a nested submodule for the project repository, its `build.gradle` file consumes adjacent submodules in the project as opposed to consuming the dependencies from GitHub. As such, the `build.gradle` configuration shown in this example may need changes to be used in your own project. Please reference the [Setup](https://github.com/BillyBolton/springharvest/wiki/Setup) guide for more information.
-
-# Development
-
-## Architecture
-
-### Abstracted Components
-
-
-
-### Annotation
-
-
-### Annotation Processing
 
 
 # Next Steps
