@@ -88,7 +88,16 @@ The `parentDomainName` is used when an entity has an ownership association with 
 
 ### Annotation Processing
 
+The `@Harvest` annotation processing adapts a pattern similar to the [hub-and-spoke design](https://www.devopsschool.com/blog/what-is-the-hub-and-spoke-model/) where the `HarvestProcessor` class [here](https://github.com/BillyBolton/springharvest/blob/main/projects/core/codegen/src/main/java/dev/springharvest/codegen/annotations/HarvestProcessor.java) (the hub) uses one-to-many factories (spokes) to generate each layer of the Spring Boot API.
+
+#### Initializing HarvestBO
+
+Initializing the `HarvestBO` must occur first so that it can be leveraged by each factory generator after. It does this 
+
 #### Component Generator Factories
+
+The layers of the Spring Boot API are generated bottom up:
+`Repository`->`Mappers`->`Services`->`Constants`->`Controllers`
 
 # Usage
 
