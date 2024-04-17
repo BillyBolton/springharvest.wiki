@@ -85,11 +85,15 @@ The following article [here](https://www.geeksforgeeks.org/java-retention-annota
 
 ##### domainContextPath
 
-
+The `domainContextPath` annotation property is used to point to the root directory that the generated components will be published in.
 
 ##### domainNameSingular
 
+The `domainNameSingular` is singular form of the domain name. This value is used to generate directories and packages, component names, etc.
+
 ##### domainNamePlural
+
+The `domainNamePlural` is the plural form of the domain name. This value is used just like `domainNameSingular`, but is used instead of the singular form when the plural case is more appropriate grammatically. Appropriate cases that are used in code generation are when there are lists, collections, sets, etc., of a particular entity type.
 
 ##### parentDomainName
 
