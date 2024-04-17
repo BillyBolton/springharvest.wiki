@@ -10,9 +10,13 @@ To improve the developer experience further by reducing the amount of code neces
 
 ## Community Considerations
 
+### Coupling
+
 There are concerns about generating APIs based on introspecting database schemas ([ruslantalpa r/java on Reddit](https://www.reddit.com/r/java/comments/1byudbf/comment/kym3ob1/?utm_source=share&utm_medium=web3x&utm_name=web3xcss&utm_term=1&utm_content=share_button)), which is related to how this project introspects Entity models to generate code for Spring Boot components. Indeed, this coupling is an anti-pattern to the DTO pattern and could expose sensitive attributes.
 
 These concerns are addressed with plans to support generating DTO objects based on the Entity model in ways that can exclude sensitive properties. There will also be support for providing DTO objects to the code generator thereby giving full granular control to the developer. Please see [Next-Steps](#dto) for more information.
+
+### IDE Plugins: Code Generators
 
 # Development
 
@@ -26,30 +30,7 @@ In the [Codegen](https://github.com/BillyBolton/springharvest/tree/main/projects
 
 ### Annotations
 
-The `@Harvest` annotation is what is used for the user to provide metadata that will be used to generate Spring Boot components at compile time.
-
-```java
-package dev.springharvest.codegen.annotations;
-
-import java.lang.annotation.ElementType;
-import java.lang.annotation.Retention;
-import java.lang.annotation.RetentionPolicy;
-import java.lang.annotation.Target;
-
-@Target(ElementType.TYPE)
-@Retention(RetentionPolicy.SOURCE)
-public @interface Harvest {
-
-  String domainContextPath() default "";
-
-  String domainNameSingular() default "";
-
-  String domainNamePlural() default "";
-
-  String parentDomainName() default "";
-
-}
-```
+The `@Harvest` annotation [here](https://github.com/BillyBolton/springharvest/blob/main/projects/core/codegen/src/main/java/dev/springharvest/codegen/annotations/Harvest.java) is what is used for the user to provide metadata that will be used to generate Spring Boot components at compile time.
 
 #### @Target
 
@@ -97,10 +78,13 @@ The `domainNamePlural` is the plural form of the domain name. This value is used
 
 ##### parentDomainName
 
+The `parentDomainName` is used when an entity has an ownership association with another entity. This ensures that the generated components follow the parent-child package structure this project uses. This property may not be relevant for some use cases and can be ignored.
+
 ### Models
 
 #### HarvestBO
 
+`HarvestBO` [here](https://github.com/BillyBolton/springharvest/blob/main/projects/core/codegen/src/main/java/dev/springharvest/codegen/models/HarvestBO.java) is a business object (BO) model used to transmit metadata that is leveraged from the `@Harvest` annotation amongst the different factories we will use to generate each component layer of the Spring Boot api.
 
 ### Annotation Processing
 
