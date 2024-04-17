@@ -81,9 +81,18 @@ The following article [here](https://www.geeksforgeeks.org/java-retention-annota
 
 The `@Harvest` annotation processing adapts a pattern similar to the [hub-and-spoke design](https://www.devopsschool.com/blog/what-is-the-hub-and-spoke-model/) where the `HarvestProcessor` class [here](https://github.com/BillyBolton/springharvest/blob/main/projects/core/codegen/src/main/java/dev/springharvest/codegen/annotations/HarvestProcessor.java) (the hub) uses one-to-many factories (spokes) to generate each layer of the Spring Boot API.
 
-#### 1. Extract Annotation Metadata
 
-The annotation
+The following pseudo code illustrates how the `@Harvest` annotation is processed:
+
+For each element that is annotated with the `@Harvest` annotation
+
+  If the element is not a class type, throw an error and cease processing. Else continue.
+
+  Extract the properties from the `@Harvest` annotation and store as constant Strings.
+
+  
+
+The annotation processing is handled in the overridden `java public boolean process(Set<? extends TypeElement> annotations, RoundEnvironment roundEnv)` method
 
 #### 1. Initializing HarvestBO
 
