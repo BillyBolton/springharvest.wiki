@@ -20,14 +20,87 @@ These concerns are addressed with plans to support generating DTO objects based 
 
 ### Abstracted Components
 
-As discussed in the [Motivation](#Motivation) section of this document, components have been abstracted to make implementing domain-driven APIs with Spring Boot easy with minimal amounts of new code.
+As discussed in the [Motivation](#Motivation) section of this document, components have been abstracted to make implementing domain-driven APIs with Spring Boot easy with minimal amounts of new code. These components are contained in the `/projects/core/components/.` submodule.
 
-In the [Codegen](https://github.com/BillyBolton/springharvest/tree/main/projects/core/codegen) submodule of this project, we take the level of abstraction even further by automatically generating the "minimal new code" that is required to implement at the concrete level of a specific domain. The abstracted components that are referenced for this generation are under the `/projects/core/components/.` submodule.
+In the [Codegen](https://github.com/BillyBolton/springharvest/tree/main/projects/core/codegen) submodule of this project, we take the level of abstraction even further by automatically generating the "minimal new code" that is required to implement at the concrete level of a specific domain. The abstracted components that are referenced for this generation are under the .
 
-### Annotation
+### Annotations
+
+The `@Harvest` annotation is what is used for the user to provide metadata that will be used to generate Spring Boot components at compile time.
+
+```java
+package dev.springharvest.codegen.annotations;
+
+import java.lang.annotation.ElementType;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+import java.lang.annotation.Target;
+
+@Target(ElementType.TYPE)
+@Retention(RetentionPolicy.SOURCE)
+public @interface Harvest {
+
+  String domainContextPath() default "";
+
+  String domainNameSingular() default "";
+
+  String domainNamePlural() default "";
+
+  String parentDomainName() default "";
+
+}
+```
+
+#### @Target
+
+`@Target` is a meta-annotation to scope which types of objects the annotation will be used for. The following table ([source](https://www.geeksforgeeks.org/java-target-annotations/)) illustrates different flavours of ElementType that defines these scopes.
+
+| Element Type    	| Element to be Annotated         	|
+|-----------------	|---------------------------------	|
+| Type            	| Class, interface or enumeration 	|
+| Field           	| Field                           	|
+| Method          	| Method                          	|
+| Constructor     	| Constructor                     	|
+| Local_variable  	| Local variable                  	|
+| Annotation_type 	| Annotation Type                 	|
+| Type_Parameter  	| Type Parameter                  	|
+| Parameter       	| Formal Parameter                	|
+
+
+Because this annotation will be used on a `class` with an `@Entity` annotation, we have used the `ElementType.TYPE`.
+
+#### @Retention
+
+The following article [here](https://www.geeksforgeeks.org/java-retention-annotations/) describes the `@Retention` annotation.
+
+> `@Retention` is also a meta-annotation that comes with some retention policies. These retention policies determine at which point an annotation is discarded. There are three types of retention policies: SOURCE, CLASS, and RUNTIME.
+>
+> - RetentionPolicy.SOURCE: The annotations annotated using the SOURCE retention policy are discarded at runtime.
+>
+> - RetentionPolicy.CLASS: The annotations annotated using the CLASS retention policy are recorded in the .class file but are discarded during runtime. CLASS is the default retention policy in Java.
+>
+> - RetentionPolicy.RUNTIME: The annotations annotated using the RUNTIME retention policy are retained during runtime and can be accessed in our program during runtime.
+
+#### Properties
+
+##### domainContextPath
+
+
+
+##### domainNameSingular
+
+##### domainNamePlural
+
+##### parentDomainName
+
+### Models
+
+#### HarvestBO
 
 
 ### Annotation Processing
+
+#### Component Generator Factories
 
 # Usage
 
@@ -67,6 +140,13 @@ See [Development](#development) documentation for more information.
 The Entity being annotated with `@Harvest` must already have the `@Entity` annotation.
 
 ## 4. Clean & Build
+
+## 5. Testing
+
+### Manual Inspection
+
+### Automated Testing
+
 
 ## Example
 
