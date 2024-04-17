@@ -64,21 +64,12 @@ The following article [here](https://www.geeksforgeeks.org/java-retention-annota
 
 #### Properties
 
-##### domainContextPath
-
-The `domainContextPath` annotation property is used to point to the root directory that the generated components will be published in.
-
-##### domainNameSingular
-
-The `domainNameSingular` is singular form of the domain name. This value is used to generate directories and packages, component names, etc.
-
-##### domainNamePlural
-
-The `domainNamePlural` is the plural form of the domain name. This value is used just like `domainNameSingular`, but is used instead of the singular form when the plural case is more appropriate grammatically. Appropriate cases that are used in code generation are when there are lists, collections, sets, etc., of a particular entity type.
-
-##### parentDomainName
-
-The `parentDomainName` is used when an entity has an ownership association with another entity. This ensures that the generated components follow the parent-child package structure this project uses. This property may not be relevant for some use cases and can be ignored.
+| Property Name      	| Description                                                                                                                                                                                                                                                                                                                	|
+|--------------------	|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
+| domainContextPath  	| Defines the root directory that the generated components will be published in.                                                                                                                                                                                                                                             	|
+| domainNameSingular 	| The singular form of the domain name. This value is used to generate directories and packages, component names, etc.                                                                                                                                                                                                       	|
+| domainNamePlural   	| The plural form of the domain name. This value is used just like `domainNameSingular`, but is used instead of the singular form when the plural case is more appropriate grammatically. Appropriate cases that are used in code generation are when there are lists, collections, sets, etc., of a particular entity type. 	|
+| parentDomainName   	| Used when an entity has an ownership association with another entity. This optional property ensures that the generated components follow the parent-child package structure this project uses. This property may not be relevant for some use cases and can be ignored.                                                   	|
 
 ### Models
 
@@ -90,7 +81,11 @@ The `parentDomainName` is used when an entity has an ownership association with 
 
 The `@Harvest` annotation processing adapts a pattern similar to the [hub-and-spoke design](https://www.devopsschool.com/blog/what-is-the-hub-and-spoke-model/) where the `HarvestProcessor` class [here](https://github.com/BillyBolton/springharvest/blob/main/projects/core/codegen/src/main/java/dev/springharvest/codegen/annotations/HarvestProcessor.java) (the hub) uses one-to-many factories (spokes) to generate each layer of the Spring Boot API.
 
-#### Initializing HarvestBO
+#### 1. Extract Annotation Metadata
+
+The annotation
+
+#### 1. Initializing HarvestBO
 
 Initializing the `HarvestBO` must occur first so that it can be leveraged by each factory generator after. It does this 
 
