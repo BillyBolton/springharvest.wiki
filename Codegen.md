@@ -24,7 +24,9 @@ These concerns are addressed with plans to support generating DTO objects based 
 
 ### Abstracted Components
 
-As discussed in the [Motivation](#Motivation) section of this document, components have been abstracted to make implementing domain-driven APIs with Spring Boot easy with minimal amounts of new code. These components are contained in the `/projects/core/components/.` submodule.
+As discussed in the [Motivation](#Motivation) section of this document, components have been abstracted to make implementing domain-driven APIs with Spring Boot easy with minimal amounts of new code. These components are contained in the submodule [here](https://github.com/BillyBolton/springharvest/tree/main/projects/core/components).
+
+Please note that only the search components are not supported at this time. See [Next Steps](#Next-Steps).
 
 In the [Codegen](https://github.com/BillyBolton/springharvest/tree/main/projects/core/codegen) submodule of this project, we take the level of abstraction even further by automatically generating the "minimal new code" that is required to implement at the concrete level of a specific domain. The abstracted components that are referenced for this generation are under the .
 
@@ -296,7 +298,515 @@ public interface IAuthorCrudRepository extends ICrudRepository<AuthorEntity, UUI
 
 For brevity, the other generators will not be explained in this document, but they follow similar logic to the pseudocode above. Their respective source code can be referenced [here](https://github.com/BillyBolton/springharvest/tree/main/projects/core/codegen/src/main/java/dev/springharvest/codegen/factories), however.
 
+### Testing
 
+#### Manual Inspection
+
+When booting the example application [here](https://github.com/BillyBolton/springharvest/tree/main/projects/examples/books-catalogue-codegen), the user can navigate to the SwaggerUI/OpenAPI specifications page at [http://localhost:8080/api/docs/ui](http://localhost:8080/api/docs/ui), which uses the following OpenAPI specification at [http://localhost:8080/api/docs](http://localhost:8080/api/docs), all from a single annotation:
+
+```json
+{
+   "openapi":"3.0.1",
+   "info":{
+      "title":"OpenAPI definition",
+      "version":"v0"
+   },
+   "servers":[
+      {
+         "url":"http://localhost:8080/api",
+         "description":"Generated server url"
+      }
+   ],
+   "paths":{
+      "/library/authors/create":{
+         "post":{
+            "tags":[
+               "Authors"
+            ],
+            "summary":"Creates an entity.",
+            "description":"Use this API to create a new entity.",
+            "operationId":"create",
+            "requestBody":{
+               "description":"The DTO used to create the entity.",
+               "content":{
+                  "application/json":{
+                     "schema":{
+                        "$ref":"#/components/schemas/AuthorDTO"
+                     }
+                  }
+               },
+               "required":true
+            },
+            "responses":{
+               "200":{
+                  "description":"The entity with their generated primary key id.",
+                  "content":{
+                     "application/json":{
+                        "schema":{
+                           "$ref":"#/components/schemas/AuthorDTO"
+                        }
+                     }
+                  }
+               }
+            }
+         }
+      },
+      "/library/authors/create/all":{
+         "post":{
+            "tags":[
+               "Authors"
+            ],
+            "summary":"Creates entities.",
+            "description":"Use this API to create a new entity.",
+            "operationId":"createAll",
+            "requestBody":{
+               "description":"A list of  DTOs used to create the entities.",
+               "content":{
+                  "application/json":{
+                     "schema":{
+                        "type":"array",
+                        "items":{
+                           "$ref":"#/components/schemas/AuthorDTO"
+                        }
+                     }
+                  }
+               },
+               "required":true
+            },
+            "responses":{
+               "200":{
+                  "description":"The entities created with their generated primary key ids.",
+                  "content":{
+                     "application/json":{
+                        "schema":{
+                           "type":"array",
+                           "items":{
+                              "$ref":"#/components/schemas/AuthorDTO"
+                           }
+                        }
+                     }
+                  }
+               }
+            }
+         }
+      },
+      "/library/authors/update":{
+         "patch":{
+            "tags":[
+               "Authors"
+            ],
+            "summary":"Updates an entity.",
+            "description":"Use this API to partially update a new entity.",
+            "operationId":"update",
+            "parameters":[
+               {
+                  "name":"id",
+                  "in":"query",
+                  "required":true,
+                  "schema":{
+                     "type":"string",
+                     "format":"uuid"
+                  }
+               }
+            ],
+            "requestBody":{
+               "description":"The DTO used to update its entity.\nOnly the attributes that are changed need to be passed into the dto.\nThe id in the DTO is ignored.\n",
+               "content":{
+                  "application/json":{
+                     "schema":{
+                        "$ref":"#/components/schemas/AuthorDTO"
+                     }
+                  }
+               },
+               "required":true
+            },
+            "responses":{
+               "200":{
+                  "description":"The updated entity.",
+                  "content":{
+                     "application/json":{
+                        "schema":{
+                           "$ref":"#/components/schemas/AuthorDTO"
+                        }
+                     }
+                  }
+               }
+            },
+            "deprecated":true
+         }
+      },
+      "/library/authors/update/all":{
+         "patch":{
+            "tags":[
+               "Authors"
+            ],
+            "summary":"Updates an entity.",
+            "description":"Use this API to partially update a new entity.",
+            "operationId":"update_1",
+            "requestBody":{
+               "description":"The DTO used to update its entity.\nOnly the attributes that are changed need to be passed into the dto.\nThe id in the DTO is immutable.\n",
+               "content":{
+                  "application/json":{
+                     "schema":{
+                        "type":"array",
+                        "items":{
+                           "$ref":"#/components/schemas/AuthorDTO"
+                        }
+                     }
+                  }
+               },
+               "required":true
+            },
+            "responses":{
+               "200":{
+                  "description":"The entity with the given primary key id.",
+                  "content":{
+                     "application/json":{
+                        "schema":{
+                           "type":"array",
+                           "items":{
+                              "$ref":"#/components/schemas/AuthorDTO"
+                           }
+                        }
+                     }
+                  }
+               }
+            }
+         }
+      },
+      "/library/authors/find":{
+         "get":{
+            "tags":[
+               "Authors"
+            ],
+            "summary":"Retrieves the entity.",
+            "description":"Use this API to retrieve an entity by their primary key id.",
+            "operationId":"findById",
+            "parameters":[
+               {
+                  "name":"id",
+                  "in":"query",
+                  "description":"The primary key id of the entity to be retrieved.",
+                  "required":true,
+                  "schema":{
+                     "type":"string",
+                     "format":"uuid"
+                  }
+               }
+            ],
+            "responses":{
+               "200":{
+                  "description":"The entity with the given primary key id",
+                  "content":{
+                     "application/json":{
+                        "schema":{
+                           "$ref":"#/components/schemas/AuthorDTO"
+                        }
+                     }
+                  }
+               }
+            }
+         }
+      },
+      "/library/authors/find/all":{
+         "get":{
+            "tags":[
+               "Authors"
+            ],
+            "summary":"Retrieves a list of entities.",
+            "description":"Use this API to retrieve an entity by their primary key id. Leaving all parameters empty will return all entities.",
+            "operationId":"findAll",
+            "parameters":[
+               {
+                  "name":"pageNumber",
+                  "in":"query",
+                  "description":"The page number of the pageable entities that are returned.",
+                  "required":false,
+                  "schema":{
+                     "type":"integer",
+                     "format":"int32"
+                  }
+               },
+               {
+                  "name":"pageSize",
+                  "in":"query",
+                  "description":"The maximum number of entities to return on any single page.",
+                  "required":false,
+                  "schema":{
+                     "type":"integer",
+                     "format":"int32"
+                  }
+               },
+               {
+                  "name":"sorts",
+                  "in":"query",
+                  "description":"The attributes to sort by, ascending or descending.",
+                  "required":false,
+                  "schema":{
+                     "type":"array",
+                     "items":{
+                        "type":"string"
+                     }
+                  },
+                  "example":"id-asc"
+               }
+            ],
+            "responses":{
+               "200":{
+                  "description":"The retrieved entities.",
+                  "content":{
+                     "application/json":{
+                        "schema":{
+                           "$ref":"#/components/schemas/PageAuthorDTO"
+                        }
+                     }
+                  }
+               }
+            }
+         }
+      },
+      "/library/authors/count":{
+         "get":{
+            "tags":[
+               "Authors"
+            ],
+            "summary":"Counts the entities.",
+            "description":"Use this API to retrieve an number of entities in its domain.",
+            "operationId":"count",
+            "responses":{
+               "200":{
+                  "description":"The number of entities in its domain.",
+                  "content":{
+                     "application/json":{
+                        "schema":{
+                           "type":"integer",
+                           "format":"int64"
+                        }
+                     }
+                  }
+               }
+            }
+         }
+      },
+      "/library/authors/delete":{
+         "delete":{
+            "tags":[
+               "Authors"
+            ],
+            "summary":"Delete an entity by its id.",
+            "description":"Use this API to delete an entity via its id.",
+            "operationId":"deleteById",
+            "parameters":[
+               {
+                  "name":"id",
+                  "in":"query",
+                  "description":"The id used to delete the entity by.",
+                  "required":true,
+                  "schema":{
+                     "type":"string",
+                     "format":"uuid"
+                  }
+               }
+            ],
+            "responses":{
+               "204":{
+                  "description":"The entity was deleted by its id successfully. A redirect is not required."
+               }
+            }
+         }
+      },
+      "/library/authors/delete/all":{
+         "delete":{
+            "tags":[
+               "Authors"
+            ],
+            "summary":"Delete all entities by their ids.",
+            "description":"Use this API to delete any entity in this domain that matches the passed ids.",
+            "operationId":"deleteAllById",
+            "requestBody":{
+               "description":"The ids used to delete the entities by.",
+               "content":{
+                  "application/json":{
+                     "schema":{
+                        "type":"array",
+                        "items":{
+                           "type":"string",
+                           "format":"uuid"
+                        }
+                     }
+                  }
+               },
+               "required":true
+            },
+            "responses":{
+               "204":{
+                  "description":"The entity was deleted by its id successfully. A redirect is not required."
+               }
+            }
+         }
+      }
+   },
+   "components":{
+      "schemas":{
+         "AbstractTraceUsersDTOUUID":{
+            "type":"object",
+            "properties":{
+               "createdBy":{
+                  "type":"string",
+                  "format":"uuid"
+               },
+               "updatedBy":{
+                  "type":"string",
+                  "format":"uuid"
+               }
+            }
+         },
+         "AuthorDTO":{
+            "type":"object",
+            "properties":{
+               "id":{
+                  "type":"string",
+                  "description":"The id of the author.",
+                  "format":"uuid",
+                  "example":"00000000-0000-0000-0000-000000000001"
+               },
+               "traceData":{
+                  "$ref":"#/components/schemas/TraceDataDTOUUID"
+               },
+               "name":{
+                  "type":"string",
+                  "description":"The name of the author.",
+                  "example":"Dr. Seuss"
+               }
+            },
+            "description":"A book's author."
+         },
+         "TraceDataDTOUUID":{
+            "type":"object",
+            "properties":{
+               "traceDates":{
+                  "$ref":"#/components/schemas/TraceDatesDTO"
+               },
+               "traceUsers":{
+                  "$ref":"#/components/schemas/AbstractTraceUsersDTOUUID"
+               }
+            }
+         },
+         "TraceDatesDTO":{
+            "type":"object",
+            "properties":{
+               "dateCreated":{
+                  "type":"string",
+                  "format":"date-time"
+               },
+               "dateUpdated":{
+                  "type":"string",
+                  "format":"date-time"
+               }
+            }
+         },
+         "PageAuthorDTO":{
+            "type":"object",
+            "properties":{
+               "totalElements":{
+                  "type":"integer",
+                  "format":"int64"
+               },
+               "totalPages":{
+                  "type":"integer",
+                  "format":"int32"
+               },
+               "size":{
+                  "type":"integer",
+                  "format":"int32"
+               },
+               "content":{
+                  "type":"array",
+                  "items":{
+                     "$ref":"#/components/schemas/AuthorDTO"
+                  }
+               },
+               "number":{
+                  "type":"integer",
+                  "format":"int32"
+               },
+               "sort":{
+                  "type":"array",
+                  "items":{
+                     "$ref":"#/components/schemas/SortObject"
+                  }
+               },
+               "numberOfElements":{
+                  "type":"integer",
+                  "format":"int32"
+               },
+               "pageable":{
+                  "$ref":"#/components/schemas/PageableObject"
+               },
+               "first":{
+                  "type":"boolean"
+               },
+               "last":{
+                  "type":"boolean"
+               },
+               "empty":{
+                  "type":"boolean"
+               }
+            }
+         },
+         "PageableObject":{
+            "type":"object",
+            "properties":{
+               "offset":{
+                  "type":"integer",
+                  "format":"int64"
+               },
+               "sort":{
+                  "type":"array",
+                  "items":{
+                     "$ref":"#/components/schemas/SortObject"
+                  }
+               },
+               "paged":{
+                  "type":"boolean"
+               },
+               "unpaged":{
+                  "type":"boolean"
+               },
+               "pageNumber":{
+                  "type":"integer",
+                  "format":"int32"
+               },
+               "pageSize":{
+                  "type":"integer",
+                  "format":"int32"
+               }
+            }
+         },
+         "SortObject":{
+            "type":"object",
+            "properties":{
+               "direction":{
+                  "type":"string"
+               },
+               "nullHandling":{
+                  "type":"string"
+               },
+               "ascending":{
+                  "type":"boolean"
+               },
+               "property":{
+                  "type":"string"
+               },
+               "ignoreCase":{
+                  "type":"boolean"
+               }
+            }
+         }
+      }
+   }
+}
+```
 
 # Usage
 
