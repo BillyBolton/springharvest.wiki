@@ -346,7 +346,7 @@ For brevity, the other generators will not be explained in this document, but th
 
 #### Automated Testing
 
-##### Integration Testing with JUnit
+##### Integration Testing
 
 When this [codegen](https://github.com/BillyBolton/springharvest/blob/8d7379da738270fd2bbe5aaec6d89088c7a5fea4/projects/examples/books-catalogue-codegen/build.gradle#L5) submodule is used as a dependency in an external project, like the books-catalogue-codegen example does [here](https://github.com/BillyBolton/springharvest/blob/8d7379da738270fd2bbe5aaec6d89088c7a5fea4/projects/examples/books-catalogue-codegen/build.gradle#L5), we can write integration tests as we do with any other Spring Boot project. The AuthorCrudIT test [here](https://github.com/BillyBolton/springharvest/blob/main/projects/examples/books-catalogue-codegen/src/test/java/dev/springharvest/library/codegen/authors/AuthorCrudIT.java), for example, executes integration tests for all CRUD operations within the `Author` domain. It extends the [AbstractCrudIT](https://github.com/BillyBolton/springharvest/blob/main/projects/core/components/components-testing/src/main/java/dev/springharvest/testing/domains/integration/crud/tests/AbstractCrudIT.java) in the [components-testing](https://github.com/BillyBolton/springharvest/tree/main/projects/core/components/components-testing) submodule to implement these tests with minimal new code and with sufficient coverage. As such, since these tests can execute without error, it thereby asserts that the `@Harvest` annotation used in this project is performing as expected.
 
