@@ -30,9 +30,11 @@ In the [Codegen](https://github.com/BillyBolton/springharvest/tree/main/projects
 
 ### Annotations
 
+#### @Harvest
+
 The `@Harvest` annotation [here](https://github.com/BillyBolton/springharvest/blob/main/projects/core/codegen/src/main/java/dev/springharvest/codegen/annotations/Harvest.java) is what is used for the user to provide metadata that will be used to generate Spring Boot components at compile time.
 
-#### @Target
+##### @Target
 
 `@Target` is a meta-annotation to scope which types of objects the annotation will be used for. The following table ([source](https://www.geeksforgeeks.org/java-target-annotations/)) illustrates different flavours of ElementType that defines these scopes.
 
@@ -50,7 +52,7 @@ The `@Harvest` annotation [here](https://github.com/BillyBolton/springharvest/bl
 
 Because this annotation will be used on a `class` with an `@Entity` annotation, we have used the `ElementType.TYPE`.
 
-#### @Retention
+##### @Retention
 
 The following article [here](https://www.geeksforgeeks.org/java-retention-annotations/) describes the `@Retention` annotation.
 
@@ -62,7 +64,7 @@ The following article [here](https://www.geeksforgeeks.org/java-retention-annota
 >
 > - RetentionPolicy.RUNTIME: The annotations annotated using the RUNTIME retention policy are retained during runtime and can be accessed in our program during runtime.
 
-#### Properties
+##### Properties
 
 | Property Name      	| Description                                                                                                                                                                                                                                                                                                                	|
 |--------------------	|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
@@ -71,22 +73,142 @@ The following article [here](https://www.geeksforgeeks.org/java-retention-annota
 | domainNamePlural   	| The plural form of the domain name. This value is used just like `domainNameSingular`, but is used instead of the singular form when the plural case is more appropriate grammatically. Appropriate cases that are used in code generation are when there are lists, collections, sets, etc., of a particular entity type. 	|
 | parentDomainName   	| Used when an entity has an ownership association with another entity. This optional property ensures that the generated components follow the parent-child package structure this project uses. This property may not be relevant for some use cases and can be ignored.                                                   	|
 
+##### Example
+
+The following example below (pasted from [here](https://github.com/BillyBolton/springharvest/blob/main/projects/examples/books-catalogue-codegen/src/main/java/dev/springharvest/library/codegen/domains/authors/author/models/entities/AuthorEntity.java)) shows how an `AuthorEntity` uses the `@Harvest` annotation.
+
+```java
+package dev.springharvest.library.codegen.domains.authors.author.models.entities;
+
+import dev.springharvest.codegen.annotations.Harvest;
+import dev.springharvest.shared.domains.embeddables.traces.traceable.models.entities.AbstractTraceableEntity;
+import jakarta.persistence.AttributeOverride;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotBlank;
+import java.util.UUID;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.NoArgsConstructor;
+import lombok.experimental.SuperBuilder;
+import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.StringUtils;
+
+@Slf4j
+@Data
+@SuperBuilder
+@NoArgsConstructor
+@AllArgsConstructor
+@EqualsAndHashCode(callSuper = false)
+@Entity
+@Table(name = "authors")
+@AttributeOverride(name = "id", column = @Column(name = "id"))
+@Harvest(domainContextPath = "/library", domainNameSingular = "Author", domainNamePlural = "Authors", parentDomainName = "Authors")
+public class AuthorEntity extends AbstractTraceableEntity<UUID> {
+
+  @NotBlank
+  @Column(name = "name")
+  protected String name;
+
+  @Override
+  public boolean isEmpty() {
+    return super.isEmpty() && StringUtils.isBlank(name);
+  }
+
+}
+```
+
 ### Models
 
 #### HarvestBO
 
-`HarvestBO` [here](https://github.com/BillyBolton/springharvest/blob/main/projects/core/codegen/src/main/java/dev/springharvest/codegen/models/HarvestBO.java) is a business object (BO) model used to transmit metadata that is leveraged from the `@Harvest` annotation amongst the different factories we will use to generate each component layer of the Spring Boot api.
+`HarvestBO` below (pasted from [here](https://github.com/BillyBolton/springharvest/blob/main/projects/core/codegen/src/main/java/dev/springharvest/codegen/models/HarvestBO.java)) is a business object (BO) model used to transmit metadata that is leveraged from the `@Harvest` annotation amongst the different factories we will use to generate each component layer of the Spring Boot api.
+
+```java
+package dev.springharvest.codegen.models;
+
+import com.squareup.javapoet.ClassName;
+import com.squareup.javapoet.TypeName;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+
+@Getter
+@EqualsAndHashCode(callSuper = false)
+public class HarvestBO {
+
+  private final String rootPackageName;
+  private final String domainNameSingular;
+  private final String domainNamePlural;
+  private final String parentDomainName;
+  private final String domainContextPath;
+  private final String crudRepositoryPackageName;
+  private final TypeName dtoTypeName;
+  private final String dtoPackageName;
+  private final String dtoName;
+  private final TypeName entityTypeName;
+  private final String entityName;
+  private final String entityPackageName;
+  private final String mapperPackageName;
+  private final String crudRepositoryName;
+
+  public HarvestBO(String rootPackageName, String domainNameSingular, String domainNamePlural, String parentDomainName, String domainContextPath) {
+    if (rootPackageName == null) {
+      throw new IllegalArgumentException("Root package name cannot be null");
+    }
+    if (domainNameSingular == null) {
+      throw new IllegalArgumentException("Domain name singular cannot be null");
+    }
+    if (domainNamePlural == null) {
+      throw new IllegalArgumentException("Domain name plural cannot be null");
+    }
+    if (parentDomainName == null) {
+      throw new IllegalArgumentException("Parent domain name cannot be null");
+    }
+    if (domainContextPath == null) {
+      throw new IllegalArgumentException("Domain context path cannot be null");
+    }
+    this.rootPackageName = rootPackageName;
+    this.domainNameSingular = domainNameSingular;
+    this.domainNamePlural = domainNamePlural;
+    this.parentDomainName = parentDomainName;
+    this.domainContextPath = domainContextPath;
+
+    // DTO
+    this.dtoPackageName = getPackageName("models.dtos");
+    this.dtoName = String.format("%sDTO", domainNameSingular);
+    this.dtoTypeName = ClassName.get(getDtoPackageName(), getDtoName());
+
+    // Entity
+    this.entityName = String.format("%sEntity", domainNameSingular);
+    this.entityPackageName = getPackageName("models.entities");
+    this.entityTypeName = ClassName.get(getEntityPackageName(), getEntityName());
+
+    // Mapper
+    this.mapperPackageName = getPackageName("mappers");
+
+    // Crud Repository
+    this.crudRepositoryPackageName = getPackageName("persistence");
+    this.crudRepositoryName = String.format("I%sCrudRepository_", domainNameSingular);
+
+
+  }
+
+  private String getPackageName(String subPackage) {
+    return String.format("%s.%s.%s.%s", rootPackageName, domainNamePlural.toLowerCase(), domainNameSingular.toLowerCase(), subPackage);
+  }
+
+}
+```
 
 ### Annotation Processing
 
-The `@Harvest` annotation processing adapts a pattern similar to the [hub-and-spoke design](https://www.devopsschool.com/blog/what-is-the-hub-and-spoke-model/) where the `HarvestProcessor` class [here](https://github.com/BillyBolton/springharvest/blob/main/projects/core/codegen/src/main/java/dev/springharvest/codegen/annotations/HarvestProcessor.java) (the hub) uses one-to-many factories (spokes) to generate each layer of the Spring Boot API bottom-up, starting with the Repository layer.
-
-Bottom-Up:
+The `@Harvest` annotation processing adapts a pattern similar to the [hub-and-spoke design](https://www.devopsschool.com/blog/what-is-the-hub-and-spoke-model/) where the `HarvestProcessor` (the hub) uses one-to-many factories (spokes) to generate each layer of the Spring Boot API bottom-up, starting with the Repository layer:
 
 `Repository`->`Mappers`->`Services`->`Constants`->`Controllers`
 
-
-The following pseudo code illustrates how the `@Harvest` annotation is processed:
+The following pseudocode illustrates how the `@Harvest` annotation is processed, and can be compared with the actual implementation [here](https://github.com/BillyBolton/springharvest/blob/main/projects/core/codegen/src/main/java/dev/springharvest/codegen/annotations/HarvestProcessor.java):
 
 ```
 process(Set annotations, RoundEnvironment roundEnv):
@@ -114,21 +236,23 @@ process(Set annotations, RoundEnvironment roundEnv):
 
 #### Code Generator Factories
 
+The code generators that create each Spring Boot component from the `HarvestProcessor` adopt a factory design pattern where the `generate` method handles the writing of each file based on the respective component it is specialized for. These generators use the Java Poet framework to make generating Java files easier to maintain.
+
+The below pseudocode example demonstrates the logic for generating a `Repository` interface based on the domain that the `@Harvest` annotation is used.
+
+
 ```
 generate(HarvestBO harvestBO, ProcessingEnvironment processingEnv):
+
     // Prevent instantiation of the generator
     Throw an UnsupportedOperationException with a private constructor message
 
-    // Create an interface specification for CRUD repository
     Create an interface specification named harvestBO.getCrudRepositoryName():
         Set the modifier to public
         Add a superinterface of ParameterizedTypeName:
             Use ICrudRepository from "dev.springharvest.crud.domains.base.persistence"
             Parameterize with harvestBO's entity package and entity name, and "java.util.UUID"
         Add an @Repository annotation from "org.springframework.stereotype"
-
-    Print a note with the CRUD repository package name from harvestBO
-    Print a note with the CRUD repository name from harvestBO
 
     // Build a Java file with the interface specification
     Create a Java file with the package name from harvestBO for the CRUD repository and the interface specification
@@ -137,6 +261,42 @@ generate(HarvestBO harvestBO, ProcessingEnvironment processingEnv):
     Use JavaPoetUtils to write the created Java file using the processing environment
 
 ```
+
+The pseudocode above will create the following file based on the `Author` entity:
+
+```java
+package dev.springharvest.library.codegen.domains.authors.author.persistence;
+
+import dev.springharvest.crud.domains.base.persistence.ICrudRepository;
+import dev.springharvest.library.codegen.domains.authors.author.models.entities.AuthorEntity;
+import java.util.UUID;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public interface IAuthorCrudRepository_ extends ICrudRepository<AuthorEntity, UUID> {
+}
+
+```
+
+This generated `IAuthorCrudRepository_` interface compares 1:1 to that a developer would manually implement, as shown [here](https://github.com/BillyBolton/springharvest/blob/main/projects/examples/books-catalogue/src/main/java/dev/springharvest/library/domains/authors/persistence/IAuthorCrudRepository.java):
+
+```java
+package dev.springharvest.library.domains.authors.persistence;
+
+import dev.springharvest.crud.domains.base.persistence.ICrudRepository;
+import dev.springharvest.library.domains.authors.models.entities.AuthorEntity;
+import java.util.UUID;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public interface IAuthorCrudRepository extends ICrudRepository<AuthorEntity, UUID> {
+
+}
+```
+
+For brevity, the other generators will not be explained in this document, but they follow similar logic to the pseudocode above. Their respective source code can be referenced [here](https://github.com/BillyBolton/springharvest/tree/main/projects/core/codegen/src/main/java/dev/springharvest/codegen/factories), however.
+
+
 
 # Usage
 
