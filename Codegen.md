@@ -79,29 +79,64 @@ The following article [here](https://www.geeksforgeeks.org/java-retention-annota
 
 ### Annotation Processing
 
-The `@Harvest` annotation processing adapts a pattern similar to the [hub-and-spoke design](https://www.devopsschool.com/blog/what-is-the-hub-and-spoke-model/) where the `HarvestProcessor` class [here](https://github.com/BillyBolton/springharvest/blob/main/projects/core/codegen/src/main/java/dev/springharvest/codegen/annotations/HarvestProcessor.java) (the hub) uses one-to-many factories (spokes) to generate each layer of the Spring Boot API.
+The `@Harvest` annotation processing adapts a pattern similar to the [hub-and-spoke design](https://www.devopsschool.com/blog/what-is-the-hub-and-spoke-model/) where the `HarvestProcessor` class [here](https://github.com/BillyBolton/springharvest/blob/main/projects/core/codegen/src/main/java/dev/springharvest/codegen/annotations/HarvestProcessor.java) (the hub) uses one-to-many factories (spokes) to generate each layer of the Spring Boot API bottom-up, starting with the Repository layer.
+
+Bottom-Up:
+
+`Repository`->`Mappers`->`Services`->`Constants`->`Controllers`
 
 
 The following pseudo code illustrates how the `@Harvest` annotation is processed:
 
-For each element that is annotated with the `@Harvest` annotation
+```
+process(Set annotations, RoundEnvironment roundEnv):
+    Print a note that annotations are being processed
+    
+    For each element annotated with @Harvest in the round environment:
+        If the element is not a class:
+            Call the error method to print an error message
+            Return false to exit processing
+        
+        Extract the TypeMirror of the annotated class
+        Extract the properties from the @Harvest annotation
+        
+        Extract the package name where the annotated class resides
+        Re-build the root package name using based on the extracted @Harvest property values
+       
+        Generate the CRUD repository code using the CrudRepositoryGenerator
+        Generate the Mapper code using the MapperGenerator
+        Generate the CRUD service code using the CrudServiceGenerator
+        Generate the Controller Constants code using the ControllerConstantsGenerator
+        Generate the CRUD controller code using the CrudControllerGenerator
+    
+    Return true to indicate successful processing
+```
 
-  If the element is not a class type, throw an error and cease processing. Else continue.
+#### Code Generator Factories
 
-  Extract the properties from the `@Harvest` annotation and store as constant Strings.
+```
+generate(HarvestBO harvestBO, ProcessingEnvironment processingEnv):
+    // Prevent instantiation of the generator
+    Throw an UnsupportedOperationException with a private constructor message
 
-  
+    // Create an interface specification for CRUD repository
+    Create an interface specification named harvestBO.getCrudRepositoryName():
+        Set the modifier to public
+        Add a superinterface of ParameterizedTypeName:
+            Use ICrudRepository from "dev.springharvest.crud.domains.base.persistence"
+            Parameterize with harvestBO's entity package and entity name, and "java.util.UUID"
+        Add an @Repository annotation from "org.springframework.stereotype"
 
-The annotation processing is handled in the overridden `java public boolean process(Set<? extends TypeElement> annotations, RoundEnvironment roundEnv)` method
+    Print a note with the CRUD repository package name from harvestBO
+    Print a note with the CRUD repository name from harvestBO
 
-#### 1. Initializing HarvestBO
+    // Build a Java file with the interface specification
+    Create a Java file with the package name from harvestBO for the CRUD repository and the interface specification
 
-Initializing the `HarvestBO` must occur first so that it can be leveraged by each factory generator after. It does this 
+    // Write the Java file to the file system
+    Use JavaPoetUtils to write the created Java file using the processing environment
 
-#### Component Generator Factories
-
-The layers of the Spring Boot API are generated bottom up:
-`Repository`->`Mappers`->`Services`->`Constants`->`Controllers`
+```
 
 # Usage
 
