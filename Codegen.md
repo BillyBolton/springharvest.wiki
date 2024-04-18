@@ -300,9 +300,21 @@ For brevity, the other generators will not be explained in this document, but th
 
 ### Testing
 
+#### Automated Testing
+
+#### Integration Testing with JUnit
+
+
+
+#### Compile-Time Testing
+
+Because annotation processing happens at compile time and JUnit tests are executed at runtime, a different approach needs to be taken to automate testing.
+
+
+
 #### Manual Inspection
 
-When booting the example application [here](https://github.com/BillyBolton/springharvest/tree/main/projects/examples/books-catalogue-codegen), the user can navigate to the SwaggerUI/OpenAPI specifications page at [http://localhost:8080/api/docs/ui](http://localhost:8080/api/docs/ui), which uses the following OpenAPI specification at [http://localhost:8080/api/docs](http://localhost:8080/api/docs), all from a single annotation:
+When booting the example application [here](https://github.com/BillyBolton/springharvest/tree/main/projects/examples/books-catalogue-codegen), the user can navigate to the SwaggerUI page at [http://localhost:8080/api/docs/ui](http://localhost:8080/api/docs/ui), which uses the following OpenAPI specification at [http://localhost:8080/api/docs](http://localhost:8080/api/docs), all from a single annotation. Try pasting the above json into the online SwaggerUI Editor [here](https://editor.swagger.io) to see the OpenApi specification in a more user-friendly format.
 
 ```json
 {
@@ -807,6 +819,7 @@ When booting the example application [here](https://github.com/BillyBolton/sprin
    }
 }
 ```
+
 
 # Usage
 
