@@ -300,17 +300,23 @@ For brevity, the other generators will not be explained in this document, but th
 
 ### Testing
 
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=BillyBolton_springharvest&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=BillyBolton_springharvest)
+
+Codegen Coverage: [here](https://sonarcloud.io/code?id=BillyBolton_springharvest&selected=BillyBolton_springharvest%3Aprojects%2Fcore%2Fcodegen%2Fsrc)
+
 #### Automated Testing
 
-#### Integration Testing with JUnit
+##### Integration Testing with JUnit
 
+When this [codegen](https://github.com/BillyBolton/springharvest/blob/8d7379da738270fd2bbe5aaec6d89088c7a5fea4/projects/examples/books-catalogue-codegen/build.gradle#L5) submodule is used as a dependency in an external project, like the books-catalogue-codegen example does [here](https://github.com/BillyBolton/springharvest/blob/8d7379da738270fd2bbe5aaec6d89088c7a5fea4/projects/examples/books-catalogue-codegen/build.gradle#L5), we can write integration tests as we do with any other Spring Boot project. The AuthorCrudIT test [here](https://github.com/BillyBolton/springharvest/blob/main/projects/examples/books-catalogue-codegen/src/test/java/dev/springharvest/library/codegen/authors/AuthorCrudIT.java), for example, executes integration tests for all CRUD operations within the `Author` domain. It extends the [AbstractCrudIT](https://github.com/BillyBolton/springharvest/blob/main/projects/core/components/components-testing/src/main/java/dev/springharvest/testing/domains/integration/crud/tests/AbstractCrudIT.java) in the [components-testing](https://github.com/BillyBolton/springharvest/tree/main/projects/core/components/components-testing) submodule to implement these tests with minimal new code and with sufficient coverage. As such, since these tests can execute without error, it thereby asserts that the `@Harvest` annotation used in this project is performing as expected.
 
+Because this type of testing is transitive (i.e. testing that the codegen dependency works as expected in an external project instead of in the codegen project itself), Jacoco code coverage does not contribute these results towards coverage on the codegen submodule. This testing does quality assure against regression, however.
 
-#### Compile-Time Testing
+##### Compile-Time Testing
 
 Because annotation processing happens at compile time and JUnit tests are executed at runtime, a different approach needs to be taken to automate testing.
 
-
+##### Integration Testing
 
 #### Manual Inspection
 
