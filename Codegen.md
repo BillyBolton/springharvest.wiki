@@ -212,7 +212,7 @@ The `@Harvest` annotation processing adapts a pattern similar to the [hub-and-sp
 
 The following pseudocode illustrates how the `@Harvest` annotation is processed, and can be compared with the actual implementation [here](https://github.com/BillyBolton/springharvest/blob/main/projects/core/codegen/src/main/java/dev/springharvest/codegen/annotations/HarvestProcessor.java):
 
-```
+```markdown
 process(Set annotations, RoundEnvironment roundEnv):
     Print a note that annotations are being processed
     
@@ -243,25 +243,22 @@ The code generators that create each Spring Boot component from the `HarvestProc
 The below pseudocode example demonstrates the logic for generating a `Repository` interface based on the domain that the `@Harvest` annotation is used.
 
 
-```
+```markdown
 generate(HarvestBO harvestBO, ProcessingEnvironment processingEnv):
 
-    // Prevent instantiation of the generator
+  If class is instantiated:
     Throw an UnsupportedOperationException with a private constructor message
 
-    Create an interface specification named harvestBO.getCrudRepositoryName():
-        Set the modifier to public
-        Add a superinterface of ParameterizedTypeName:
-            Use ICrudRepository from "dev.springharvest.crud.domains.base.persistence"
-            Parameterize with harvestBO's entity package and entity name, and "java.util.UUID"
-        Add an @Repository annotation from "org.springframework.stereotype"
+  Create an interface specification named harvestBO.getCrudRepositoryName():
+    Set the modifier to public
+    Add a superinterface of ParameterizedTypeName:
+        Use ICrudRepository from "dev.springharvest.crud.domains.base.persistence"
+        Parameterize with harvestBO's entity package and entity name, and "java.util.UUID"
+    Add an @Repository annotation from "org.springframework.stereotype"
 
-    // Build a Java file with the interface specification
-    Create a Java file with the package name from harvestBO for the CRUD repository and the interface specification
+  Create a Java file with the package name from harvestBO for the CRUD repository and the interface specification
 
-    // Write the Java file to the file system
-    Use JavaPoetUtils to write the created Java file using the processing environment
-
+  Use JavaPoetUtils to write the created Java file using the processing environment
 ```
 
 The pseudocode above will create the following file based on the `Author` entity:
@@ -302,8 +299,6 @@ For brevity, the other generators will not be explained in this document, but th
 
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=BillyBolton_springharvest&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=BillyBolton_springharvest)
 
-Codegen Coverage: [here](https://sonarcloud.io/code?id=BillyBolton_springharvest&selected=BillyBolton_springharvest%3Aprojects%2Fcore%2Fcodegen%2Fsrc)
-
 #### Automated Testing
 
 ##### Integration Testing with JUnit
@@ -314,9 +309,38 @@ Because this type of testing is transitive (i.e. testing that the codegen depend
 
 ##### Compile-Time Testing
 
-Because annotation processing happens at compile time and JUnit tests are executed at runtime, a different approach needs to be taken to automate testing.
+Because the `@Harvest` uses `@Retention(RetentionPolicy.SOURCE)`, @Harvest is processed at compile time and JUnit tests are executed at runtime, a different approach to automated testing needs to be taken.
 
-##### Integration Testing
+The HarvestProcessorTest [here](https://github.com/BillyBolton/springharvest/blob/main/projects/core/codegen/src/test/java/dev/springharvest/codegen/annotations/HarvestProcessorTest.java) in the codegen submodule, is an example of how compile-time testing can be done in a way that yields Jacoco test coverage. It  leverages [Truth](https://truth.dev) instead of JUnit to make assertions, and Google's [compile-testing](https://github.com/google/compile-testing) framework to handle manipulate compile time environments.
+
+For example blow is the pseudocode for the testHarvestProcessor test [here](https://github.com/BillyBolton/springharvest/blob/8d7379da738270fd2bbe5aaec6d89088c7a5fea4/projects/core/codegen/src/test/java/dev/springharvest/codegen/annotations/HarvestProcessorTest.java#L14).
+
+```markdown
+testHarvvestProcessor():
+
+  Define a test method named testHarvestProcessor in the HarvestProcessorTest class.
+
+  Create a JavaFileObject for UserEntity class with the following content:
+     - Package: test.users.user.models.entities
+     - Imports: java.util.UUID, dev.springharvest.shared.domains.base.models.entities.BaseEntity, dev.springharvest.codegen.annotations.Harvest
+     - Class: UserEntity extending BaseEntity<UUID>
+     - Annotations: @Harvest with domainNameSingular, domainNamePlural, parentDomainName, and domainContextPath attributes
+
+  Create a JavaFileObject for UserDTO class with the following content:
+     - Package: test.users.user.models.dtos
+     - Imports: java.util.UUID, dev.springharvest.shared.domains.base.models.dtos.BaseDTO
+     - Class: UserDTO extending BaseDTO<UUID>
+
+  Use Google Truth assert_() to:
+     - Check the compilation of the provided Java source files.
+     - Process the source files using HarvestProcessor.
+     - Verify that the compilation completes without any errors.
+
+```
+
+When we create the `JavaFileObjects` for the Entity and DTO from a `String`, we can then manually pass these inputs into the `HarvestProcessor`, which is the entry point for test coverage. Using Google's `testing-compile` library, we can assert whether the processing passes or fails as expected.
+
+With a single happy-path input, we are able to achieve sufficient code coverage, [as shown here](https://sonarcloud.io/code?id=BillyBolton_springharvest&selected=BillyBolton_springharvest%3Aprojects%2Fcore%2Fcodegen%2Fsrc).
 
 #### Manual Inspection
 
