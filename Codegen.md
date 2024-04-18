@@ -18,6 +18,51 @@ These concerns are addressed with plans to support generating DTO objects based 
 
 ### IDE Plugins: Code Generators
 
+There are many Spring Boot component code generators for IDE environments, as shown [here](https://plugins.jetbrains.com/plugin/22304-spring-rest-code-generator) and [here](https://plugins.jetbrains.com/plugin/14141-pkxspringbootcodegen) for IntelliJ.
+
+Although plugins like the ones mentioned above are useful to quickly spin-up end-to-end components for a domain, these plugins are also against [DRY](https://www.baeldung.com/cs/dry-software-design-principle) software design principles in how they generate identical code each time they are run. As a consequence, to obtain sufficient coverage, tests will need to be written for each domain that these plugins are executed in. This requirement slows the developer experience, and is an anti-thesis of the springharvest project at large.
+
+# Getting Started
+
+## 1. Setup
+
+Complete the [Setup](https://github.com/BillyBolton/springharvest/wiki/Setup) guide.
+
+## 2. Consume
+
+Ingest the `dev.springharvest.codegen` dependency with the desired version into your preferred build tool.
+
+**Maven**
+```xml
+<dependency>
+  <groupId>dev.springharvest</groupId>
+  <artifactId>codegen</artifactId>
+  <version>${version}</version>
+</dependency>
+```
+**Gradle**
+```groovy
+compileOnly "dev.springharvest:codegen:${version}"
+annotationProcessor "dev.springharvest:codegen:${version}"
+testAnnotationProcessor "dev.springharvest:codegen:${version}"
+compileOnly files("$buildDir/generated/sources/annotationProcessor/java/main")
+annotationProcessor files("$buildDir/generated/sources/annotationProcessor/java/main")
+```
+
+## 3. Annotate
+
+Annotate a domain's Entity model with the `@Harvest` annotation and set the applicable values for `domainContextPath`, `domainNameSingular`, `domainNamePlural`, and `parentDomainName`.
+
+See [Development](#development) documentation for more information.
+
+### Constraints
+
+The Entity being annotated with `@Harvest` must already have the `@Entity` annotation.
+
+## 4. Clean & Build
+
+`./gradlew :projects:codegen clean`
+
 # Development
 
 ## Architecture
@@ -851,44 +896,7 @@ When booting the example application [here](https://github.com/BillyBolton/sprin
 ```
 
 
-# Usage
 
-## 1. Setup
-
-Complete the [Setup](https://github.com/BillyBolton/springharvest/wiki/Setup) guide.
-
-## 2. Consume
-
-Ingest the `dev.springharvest.codegen` dependency with the desired version into your preferred build tool.
-
-**Maven**
-```xml
-<dependency>
-  <groupId>dev.springharvest</groupId>
-  <artifactId>codegen</artifactId>
-  <version>${version}</version>
-</dependency>
-```
-**Gradle**
-```groovy
-compileOnly "dev.springharvest:codegen:${version}"
-annotationProcessor "dev.springharvest:codegen:${version}"
-testAnnotationProcessor "dev.springharvest:codegen:${version}"
-compileOnly files("$buildDir/generated/sources/annotationProcessor/java/main")
-annotationProcessor files("$buildDir/generated/sources/annotationProcessor/java/main")
-```
-
-## 3. Annotate
-
-Annotate a domain's Entity model with the `@Harvest` annotation and set the applicable values for `domainContextPath`, `domainNameSingular`, `domainNamePlural`, and `parentDomainName`.
-
-See [Development](#development) documentation for more information.
-
-### Constraints
-
-The Entity being annotated with `@Harvest` must already have the `@Entity` annotation.
-
-## 4. Clean & Build
 
 ## 5. Testing
 
