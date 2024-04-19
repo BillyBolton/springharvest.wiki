@@ -14,3 +14,13 @@ however, when looking at the design patterns at high level, this logic can also 
 to easily provide coverage for the libraries contained in this project.
 
 This project also provides support to automatically generate code for Spring Boot components using only entity models, thereby reducing the amount of code a developer needs to write even further.
+
+# Getting Started
+
+## Contributors
+
+Contributors should review the [Contributor Guide](https://github.com/BillyBolton/springharvest/wiki/CONTRIBUTING) and follow the [Local Environment Setup](https://github.com/BillyBolton/springharvest/wiki/CONTRIBUTING#local-environment-setup) instructions
+
+## Users
+
+Examples are provided to provide users with 
