@@ -53,108 +53,6 @@ annotationProcessor files("$buildDir/generated/sources/annotationProcessor/java/
 
 Annotate a domain's Entity model with the `@Harvest` annotation and set the applicable values for `domainContextPath`, `domainNameSingular`, `domainNamePlural`, and `parentDomainName`.
 
-See [Development](#development) documentation for more information.
-
-### Constraints
-
-The Entity being annotated with `@Harvest` must already have the `@Entity` annotation.
-
-## 4. Clean & Build
-
-`./gradlew clean build`
-
-<details>
-  <summary>Example: codegen</summary>
-
-```sh
-./gradlew :projects:core:components:codegen clean build
-```
-</details>
-
-<details>
-  <summary>Example: books-catalogue-codegen</summary>
-
-```sh
-./gradlew :projects:examples:books-catalogue-codegen clean build
-```
-</details>
-
-### Example
-
-
-
-## 5. Execute
-
-All library-based submodules are non-executable, including the `codegen` submodule.
-
-To execute the example [books-catalogue-codegen]() submodule, however, run the following gradle command:
-
-`./gradlew :projects:examples:books-catalogue-codegen bootRun -Pspring.profiles.active=postgres,liquibase`
-
-
-
-
-# Development
-
-## Architecture
-
-### Abstracted Components
-
-As discussed in the [Motivation](#Motivation) section of this document, components have been abstracted to make implementing domain-driven APIs with Spring Boot easy with minimal amounts of new code. These components are contained in the submodule [here](https://github.com/BillyBolton/springharvest/tree/main/projects/core/components).
-
-Please note that only the search components are not supported at this time. See [Next Steps](#Next-Steps).
-
-In the [Codegen](https://github.com/BillyBolton/springharvest/tree/main/projects/core/codegen) submodule of this project, we take the level of abstraction even further by automatically generating the "minimal new code" that is required to implement at the concrete level of a specific domain. The abstracted components that are referenced for this generation are under the .
-
-### Annotations
-
-#### @Harvest
-
-The `@Harvest` annotation [here](https://github.com/BillyBolton/springharvest/blob/main/projects/core/codegen/src/main/java/dev/springharvest/codegen/annotations/Harvest.java) is what is used for the user to provide metadata that will be used to generate Spring Boot components at compile time.
-
-##### @Target
-
-`@Target` is a meta-annotation to scope which types of objects the annotation will be used for. The following table ([source](https://www.geeksforgeeks.org/java-target-annotations/)) illustrates different flavours of ElementType that defines these scopes.
-
-| Element Type    	| Element to be Annotated         	|
-|-----------------	|---------------------------------	|
-| Type            	| Class, interface or enumeration 	|
-| Field           	| Field                           	|
-| Method          	| Method                          	|
-| Constructor     	| Constructor                     	|
-| Local_variable  	| Local variable                  	|
-| Annotation_type 	| Annotation Type                 	|
-| Type_Parameter  	| Type Parameter                  	|
-| Parameter       	| Formal Parameter                	|
-
-
-Because this annotation will be used on a `class` with an `@Entity` annotation, we have used the `ElementType.TYPE`.
-
-##### @Retention
-
-The following article [here](https://www.geeksforgeeks.org/java-retention-annotations/) describes the `@Retention` annotation.
-
-> `@Retention` is also a meta-annotation that comes with some retention policies. These retention policies determine at which point an annotation is discarded. There are three types of retention policies: SOURCE, CLASS, and RUNTIME.
->
-> - RetentionPolicy.SOURCE: The annotations annotated using the SOURCE retention policy are discarded at runtime.
->
-> - RetentionPolicy.CLASS: The annotations annotated using the CLASS retention policy are recorded in the .class file but are discarded during runtime. CLASS is the default retention policy in Java.
->
-> - RetentionPolicy.RUNTIME: The annotations annotated using the RUNTIME retention policy are retained during runtime and can be accessed in our program during runtime.
-
-##### Properties
-
-| Property Name      	| Description                                                                                                                                                                                                                                                                                                                	|
-|--------------------	|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
-| domainContextPath  	| Defines the root directory that the generated components will be published in.                                                                                                                                                                                                                                             	|
-| domainNameSingular 	| The singular form of the domain name. This value is used to generate directories and packages, component names, etc.                                                                                                                                                                                                       	|
-| domainNamePlural   	| The plural form of the domain name. This value is used just like `domainNameSingular`, but is used instead of the singular form when the plural case is more appropriate grammatically. Appropriate cases that are used in code generation are when there are lists, collections, sets, etc., of a particular entity type. 	|
-| parentDomainName   	| Used when an entity has an ownership association with another entity. This optional property ensures that the generated components follow the parent-child package structure this project uses. This property may not be relevant for some use cases and can be ignored.                                                   	|
-
-##### Example
-
-The following example below (pasted from [here](https://github.com/BillyBolton/springharvest/blob/main/projects/examples/books-catalogue-codegen/src/main/java/dev/springharvest/library/codegen/domains/authors/author/models/entities/AuthorEntity.java)) shows how an `AuthorEntity` uses the `@Harvest` annotation.
-
 <details>
   <summary>Example: AuthorEntity using @Harvest</summary>
 
@@ -202,11 +100,115 @@ public class AuthorEntity extends AbstractTraceableEntity<UUID> {
 ```
 </details>
 
+See [Development](#development) documentation for more information.
+
+## 4. Clean & Build
+
+`./gradlew clean build`
+
+<details>
+  <summary>Example: codegen</summary>
+
+```sh
+./gradlew :projects:core:components:codegen clean build
+```
+</details>
+
+<details>
+  <summary>Example: books-catalogue-codegen</summary>
+
+```sh
+./gradlew :projects:examples:books-catalogue-codegen clean build
+```
+</details>
+
+## 5. Execute
+
+All library-based submodules are non-executable, including the `codegen` submodule.
+
+To execute the example [books-catalogue-codegen]() submodule, however, run the following gradle command:
+
+`./gradlew :projects:examples:books-catalogue-codegen bootRun -Pspring.profiles.active=postgres,liquibase`
 
 
-### Models
+# Architecture
 
-#### HarvestBO
+## Abstracted Components
+
+As discussed in the [Motivation](#Motivation) section of this document, components have been abstracted to make implementing domain-driven APIs with Spring Boot easy with minimal amounts of new code. These abstracted components are contained in the submodule [here](https://github.com/BillyBolton/springharvest/tree/main/projects/core/components).
+
+## Annotations
+
+In the [codegen](https://github.com/BillyBolton/springharvest/tree/main/projects/core/codegen) submodule of this project, we take the level of abstraction even further by automatically generating the "minimal new code" that is required to concretely implement each domain.  This generation is achieved by leveraging bespoke processing and processing, similar to other frameworks like [SwaggerUI](https://github.com/swagger-api/swagger-core/wiki/Annotations-1.5.X).
+
+Below is the methodology for creating a new annotation to satisfy this goal.
+
+### Creating a New Annotation
+
+#### Defining ElementType
+
+The `@Target` annotation is a meta-annotation to scope which types of objects the annotation will be used for. The table [here](https://www.geeksforgeeks.org/java-target-annotations/) illustrates different flavours of `ElementType` that defines these scopes.
+
+Because we will be creating an annotation to be used on `class` with an `@Entity` annotation, we have used the `ElementType.TYPE`.
+
+#### Defining Processing-Time
+
+Annotations have multiple uses, such as validation at runtime, code generation at compile-time, etc. The following article [here](https://www.geeksforgeeks.org/java-retention-annotations/) describes the `@Retention` annotation.
+
+> `@Retention` is also a meta-annotation that comes with some retention policies. These retention policies determine at which point an annotation is discarded. There are three types of retention policies: SOURCE, CLASS, and RUNTIME.
+>
+> - RetentionPolicy.SOURCE: The annotations annotated using the SOURCE retention policy are discarded at runtime.
+>
+> - RetentionPolicy.CLASS: The annotations annotated using the CLASS retention policy are recorded in the .class file but are discarded during runtime. CLASS is the default retention policy in Java.
+>
+> - RetentionPolicy.RUNTIME: The annotations annotated using the RUNTIME retention policy are retained during runtime and can be accessed in our program during runtime.
+
+Since our use case requires generating code at compile time and otherwise is not needed at runtime, we configure the `@Retention` meta-annotation to ingest the `RetentionPolicy.CLASS` value. 
+
+#### @interface @Harvest
+
+The `@Harvest` annotation below ([pasted from here](https://github.com/BillyBolton/springharvest/blob/main/projects/core/codegen/src/main/java/dev/springharvest/codegen/annotations/Harvest.java)) is how the user provides metadata that the system will use to generate Spring Boot components at compile time.
+
+<details>
+  <summary>Example: @interface @Harvest</summary>
+
+```java
+package dev.springharvest.codegen.annotations;
+
+import java.lang.annotation.ElementType;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+import java.lang.annotation.Target;
+
+@Target(ElementType.TYPE)
+@Retention(RetentionPolicy.SOURCE)
+public @interface Harvest {
+
+  String domainContextPath() default "";
+
+  String domainNameSingular() default "";
+
+  String domainNamePlural() default "";
+
+  String parentDomainName() default "";
+
+}
+```
+</details>
+
+The table below describes how each property is used for constructing the generated files.
+
+| Property Name      	| Description                                                                                                                                                                                                                                                                                                                	|
+|--------------------	|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
+| domainContextPath  	| Defines the root directory that the generated components will be published in.                                                                                                                                                                                                                                             	|
+| domainNameSingular 	| The singular form of the domain name. This value is used to generate directories and packages, component names, etc.                                                                                                                                                                                                       	|
+| domainNamePlural   	| The plural form of the domain name. This value is used just like `domainNameSingular`, but is used instead of the singular form when the plural case is more appropriate grammatically. Appropriate cases that are used in code generation are when there are lists, collections, sets, etc., of a particular entity type. 	|
+| parentDomainName   	| Used when an entity has an ownership association with another entity. This optional property ensures that the generated components follow the parent-child package structure this project uses. This property may not be relevant for some use cases and can be ignored.                                                   	|
+
+
+## Models
+
+### HarvestBO
 
 `HarvestBO` below (pasted from [here](https://github.com/BillyBolton/springharvest/blob/main/projects/core/codegen/src/main/java/dev/springharvest/codegen/models/HarvestBO.java)) is a business object (BO) model used to transmit metadata that is leveraged from the `@Harvest` annotation amongst the different factories we will use to generate each component layer of the Spring Boot api.
 
@@ -292,9 +294,9 @@ public class HarvestBO {
 
 
 
-### Annotation Processing
+## Annotation Processing
 
-The `@Harvest` annotation processing adapts a pattern similar to the [hub-and-spoke design](https://www.devopsschool.com/blog/what-is-the-hub-and-spoke-model/) where the `HarvestProcessor` (the hub) uses one-to-many factories (spokes) to generate each layer of the Spring Boot API bottom-up, starting with the Repository layer:
+The `@Harvest` annotation processing adapts a pattern similar to the [hub-and-spoke design](https://www.devopsschool.com/blog/what-is-the-hub-and-spoke-model/) where the `HarvestProcessor` (hub) uses one-to-many factories (spokes) to generate each layer of the Spring Boot API bottom-up, starting with the Repository layer:
 
 `Repository`->`Mappers`->`Services`->`Constants`->`Controllers`
 
@@ -324,11 +326,11 @@ process(Set annotations, RoundEnvironment roundEnv):
     Return true to indicate successful processing
 ```
 
-#### Code Generator Factories
+### Code Generator Factories
 
-The code generators that create each Spring Boot component from the `HarvestProcessor` adopt a factory design pattern where the `generate` method handles the writing of each file based on the respective component it is specialized for. These generators use the Java Poet framework to make generating Java files easier to maintain.
+The code generators that create each Spring Boot component from the `HarvestProcessor` adopt a factory design pattern where the `generate` method handles the writing of each file based on the respective component it is specialized for. These generators use the [Java Poet](https://github.com/square/javapoet) framework to make generating Java files easier to maintain.
 
-The below pseudocode example demonstrates the logic for generating a `Repository` interface based on the domain that the `@Harvest` annotation is used.
+The below pseudocode example demonstrates the logic for generating a `Repository` interface based on the domain that the `@Harvest` annotation is used, and can be compared with the actual implementation [here](https://github.com/BillyBolton/springharvest/blob/main/projects/core/codegen/src/main/java/dev/springharvest/codegen/factories/CrudRepositoryGenerator.java).
 
 
 ```markdown
@@ -349,12 +351,12 @@ generate(HarvestBO harvestBO, ProcessingEnvironment processingEnv):
   Use JavaPoetUtils to write the created Java file using the processing environment
 ```
 
-This generated `IAuthorCrudRepository_` interface compares 1:1 to that a developer would manually implement, as shown [here](https://github.com/BillyBolton/springharvest/blob/main/projects/examples/books-catalogue/src/main/java/dev/springharvest/library/domains/authors/persistence/IAuthorCrudRepository.java):
+Illustrated below, the generated `IAuthorCrudRepository_` interface (left) compares 1:1 to what a developer would manually implement (right, and also shown [here](https://github.com/BillyBolton/springharvest/blob/main/projects/examples/books-catalogue/src/main/java/dev/springharvest/library/domains/authors/persistence/IAuthorCrudRepository.java)):
 
 <table>
 <tr>
-<th>Developer Implemented</th>
 <th>Generated with @Harvest</th>
+<th>Developer Implemented</th>
 </tr>
 <tr>
 <td>
@@ -369,7 +371,6 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface IAuthorCrudRepository extends ICrudRepository<AuthorEntity, UUID> {
-
 }
 ```
   
@@ -386,6 +387,7 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface IAuthorCrudRepository extends ICrudRepository<AuthorEntity, UUID> {
+
 }
 ```
 
@@ -957,7 +959,7 @@ Try pasting the above json into the online SwaggerUI Editor [here](https://edito
 </details>
 
 
-## Example
+# Examples
 
 The [books-catalogue-codegen](https://github.com/BillyBolton/springharvest/blob/main/projects/examples/books-catalogue-codegen/src/main/java/dev/springharvest/library/codegen/domains/authors/author/models/entities/AuthorEntity.java#L28) example can be referenced to view how the annotation is used.
 
