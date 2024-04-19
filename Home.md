@@ -179,7 +179,7 @@ Ensure Docker is running in the background.
 From the root directory of this repository, run the following CLI comment, where `{APP}` is replaced by the example you are attempting to run.
 
 ```sh
-./gradlew :projects:examples:books-catalogue-codegen bootRun -Pspring.profiles.active=postgres,liquibase
+./gradlew :projects:examples:{APP} bootRun -Pspring.profiles.active=postgres,liquibase
 ```
 
 #### Test
