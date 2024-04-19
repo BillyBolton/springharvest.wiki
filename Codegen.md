@@ -939,23 +939,4 @@ This codegen project is in alpha and currently under active development to provi
 
 As such, the following features below are not yet supported but are planned for future development.
 
-For more information about these and other planned features, please visit the backlog under the [Codegen Project](https://github.com/users/BillyBolton/projects/7) linked to this GitHub repository.
-
-## Nested Annotations
-
-## DTO
-
-- Implement DTO 1:1 based on Entity model
-- Ability to exclude attributes in the DTO that are present in the Entity model.
-
-## Business Logic for nested entities
-
-## Criteria Specification Search
-
-## Testing
-
-## GraphQL Support
-
-## IDE Agnostic Annotation Processing
-
-# Resources
+For more information about these and other planned features, please visit the backlog under the [Codegen Project](https://github.com/users/BillyBolton/projects/5) linked to this GitHub repository.
