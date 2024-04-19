@@ -15,20 +15,6 @@ out the experience for all involved. The community looks forward to your contrib
 > - Refer this project in your project's readme
 > - Mention the project at local meetups and tell your friends/colleagues
 
-<!-- omit in toc -->
-
-## Table of Contents
-
-- [I Have a Question](#i-have-a-question)
-- [I Want To Contribute](#i-want-to-contribute)
-    - [Reporting Bugs](#reporting-bugs)
-    - [Suggesting Enhancements](#suggesting-enhancements)
-    - [Your First Code Contribution](#your-first-code-contribution)
-    - [Improving The Documentation](#improving-the-documentation)
-- [Styleguides](#styleguides)
-    - [Commit Messages](#commit-messages)
-- [Join The Project Team](#join-the-project-team)
-
 ## I Have a Question
 
 > If you want to ask a question, we assume that you have read the available [Documentation](https://github.com/BillyBolton/springharvest/blob/main/README.md).
@@ -142,7 +128,7 @@ Enhancement suggestions are tracked as [GitHub issues](https://github.com/BillyB
 
 ### Your First Code Contribution
 
-You can start by reading this section of the [documentation](https://github.com/BillyBolton/springharvest?tab=readme-ov-file#installation)
+You can start by following the [Local Environment Setup](#local-environment-setup)
 
 ### Improving The Documentation
 
