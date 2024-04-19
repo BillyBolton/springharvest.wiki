@@ -161,3 +161,33 @@ annotationProcessor files("$buildDir/generated/sources/annotationProcessor/java/
 ### Examples
 
 Users are provided [examples](https://github.com/BillyBolton/springharvest/tree/main/projects/examples) that illustrate how to use the libraries in this project in their own.
+
+#### Clean & Build
+
+Ensure Docker is running in the background.
+
+From the root directory of this repository, run the following CLI comment, where `{APP}` is replaced by the example you are attempting to run.
+
+```sh
+./gradlew :projects:examples:{APP} clean build -x test
+```
+
+#### BootRun
+
+Ensure Docker is running in the background.
+
+From the root directory of this repository, run the following CLI comment, where `{APP}` is replaced by the example you are attempting to run.
+
+```sh
+./gradlew :projects:examples:books-catalogue-codegen bootRun -Pspring.profiles.active=postgres,liquibase
+```
+
+#### Test
+
+Ensure Docker is running in the background.
+
+From the root directory of this repository, run the following CLI comment, where `{APP}` is replaced by the example you are attempting to run.
+
+```sh
+./gradlew :projects:examples:{APP} test
+```
