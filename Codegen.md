@@ -1,6 +1,6 @@
 # Overview
 
-This documentation page outlines provides developers with the context required to contribute to this project, or use it within their own.
+This documentation page provides developers with the context required to contribute to or use the `codegen` library in their own projects.
 
 ## Motivation
 
