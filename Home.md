@@ -2,8 +2,7 @@
 
 This project is an opinionated framework that extends Spring Boot to empower developers to implement APIs with CRUD and/or search support with ease.
 
-If using these libraries for your own components (Controller, Service, Mapper, Repository), you can also use the testing libraries we ship to further reduce the
-amount of code you need to write.
+When using these libraries for your own components (Controller, Service, Mapper, Repository), you can also use the testing libraries we ship to further reduce the amount of code you need to write.
 
 ## Motivation
 
