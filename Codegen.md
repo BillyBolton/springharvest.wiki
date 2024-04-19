@@ -856,7 +856,7 @@ Try pasting the above json into the online SwaggerUI Editor [here](https://edito
 
 The [books-catalogue-codegen](https://github.com/BillyBolton/springharvest/blob/main/projects/examples/books-catalogue-codegen/src/main/java/dev/springharvest/library/codegen/domains/authors/author/models/entities/AuthorEntity.java#L28) example can be referenced to view how the annotation is used.
 
-Please note that since this example is a nested submodule for the project repository, its `build.gradle` file consumes adjacent submodules in the project as opposed to consuming the dependencies from GitHub. As such, your `build.gradle` will be configured differently when ingesting the `dev.springharvest.codegen` package [as a dependency](#2-consume). Please reference the [Getting-Started](https://github.com/BillyBolton/springharvest/wiki/Getting-Started) guide for more information.
+Please note that since this example is a nested submodule for the project repository, its `build.gradle` file consumes adjacent submodules in the project as opposed to consuming the dependencies from GitHub. As such, your `build.gradle` will be configured differently when ingesting the `dev.springharvest.codegen` package [as a dependency](#2-consume). Please reference the [Getting-Started](https://github.com/BillyBolton/springharvest/wiki#getting-started) guide for more information.
 
 
 # Next Steps
