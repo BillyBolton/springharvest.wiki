@@ -135,7 +135,7 @@ After completing the steps above, contributors should continue their setup by re
 
 After completing the steps above, users should continue their setup by following the proceeding instructions:
 
-## 1. Ingest Libraries as Dependencies
+### Ingest Libraries as Dependencies
 
 Ingest the desired Spring Harvest libraries into your preferred build tool. The available libraries / dependencies can be found in this project's [packages repository](https://github.com/BillyBolton?tab=packages&repo_name=springharvest).
 
