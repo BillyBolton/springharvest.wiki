@@ -124,6 +124,9 @@ The following article [here](https://www.geeksforgeeks.org/java-retention-annota
 
 The following example below (pasted from [here](https://github.com/BillyBolton/springharvest/blob/main/projects/examples/books-catalogue-codegen/src/main/java/dev/springharvest/library/codegen/domains/authors/author/models/entities/AuthorEntity.java)) shows how an `AuthorEntity` uses the `@Harvest` annotation.
 
+<details>
+  <summary>Example: AuthorEntity using @Harvest</summary>
+
 ```java
 package dev.springharvest.library.codegen.domains.authors.author.models.entities;
 
@@ -166,12 +169,18 @@ public class AuthorEntity extends AbstractTraceableEntity<UUID> {
 
 }
 ```
+</details>
+
+
 
 ### Models
 
 #### HarvestBO
 
 `HarvestBO` below (pasted from [here](https://github.com/BillyBolton/springharvest/blob/main/projects/core/codegen/src/main/java/dev/springharvest/codegen/models/HarvestBO.java)) is a business object (BO) model used to transmit metadata that is leveraged from the `@Harvest` annotation amongst the different factories we will use to generate each component layer of the Spring Boot api.
+
+<details>
+  <summary>Example: HarvestBO</summary>
 
 ```java
 package dev.springharvest.codegen.models;
@@ -248,6 +257,9 @@ public class HarvestBO {
 
 }
 ```
+</details>
+
+
 
 ### Annotation Processing
 
@@ -306,24 +318,16 @@ generate(HarvestBO harvestBO, ProcessingEnvironment processingEnv):
   Use JavaPoetUtils to write the created Java file using the processing environment
 ```
 
-The pseudocode above will create the following file based on the `Author` entity:
-
-```java
-package dev.springharvest.library.codegen.domains.authors.author.persistence;
-
-import dev.springharvest.crud.domains.base.persistence.ICrudRepository;
-import dev.springharvest.library.codegen.domains.authors.author.models.entities.AuthorEntity;
-import java.util.UUID;
-import org.springframework.stereotype.Repository;
-
-@Repository
-public interface IAuthorCrudRepository_ extends ICrudRepository<AuthorEntity, UUID> {
-}
-
-```
-
 This generated `IAuthorCrudRepository_` interface compares 1:1 to that a developer would manually implement, as shown [here](https://github.com/BillyBolton/springharvest/blob/main/projects/examples/books-catalogue/src/main/java/dev/springharvest/library/domains/authors/persistence/IAuthorCrudRepository.java):
 
+<table>
+<tr>
+<th>Developer Implemented</th>
+<th>Generated with @Harvest</th>
+</tr>
+<tr>
+<td>
+  
 ```java
 package dev.springharvest.library.domains.authors.persistence;
 
@@ -337,6 +341,26 @@ public interface IAuthorCrudRepository extends ICrudRepository<AuthorEntity, UUI
 
 }
 ```
+  
+</td>
+<td>
+
+```java
+package dev.springharvest.library.domains.authors.persistence;
+
+import dev.springharvest.crud.domains.base.persistence.ICrudRepository;
+import dev.springharvest.library.domains.authors.models.entities.AuthorEntity;
+import java.util.UUID;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public interface IAuthorCrudRepository extends ICrudRepository<AuthorEntity, UUID> {
+}
+```
+
+</td>
+</tr>
+</table>
 
 For brevity, the other generators will not be explained in this document, but they follow similar logic to the pseudocode above. Their respective source code can be referenced [here](https://github.com/BillyBolton/springharvest/tree/main/projects/core/codegen/src/main/java/dev/springharvest/codegen/factories), however.
 
@@ -389,7 +413,12 @@ With a single happy-path input, we are able to achieve sufficient code coverage,
 
 #### Manual Inspection
 
-When booting the example application [here](https://github.com/BillyBolton/springharvest/tree/main/projects/examples/books-catalogue-codegen), the user can navigate to the SwaggerUI page at [http://localhost:8080/api/docs/ui](http://localhost:8080/api/docs/ui), which uses the following OpenAPI specification at [http://localhost:8080/api/docs](http://localhost:8080/api/docs), all from a single annotation. Try pasting the above json into the online SwaggerUI Editor [here](https://editor.swagger.io) to see the OpenApi specification in a more user-friendly format.
+When booting the example application [here](https://github.com/BillyBolton/springharvest/tree/main/projects/examples/books-catalogue-codegen), the user can navigate to the SwaggerUI page at [http://localhost:8080/api/docs/ui](http://localhost:8080/api/docs/ui), which uses the following OpenAPI specification at [http://localhost:8080/api/docs](http://localhost:8080/api/docs), all from a single annotation.
+
+<details>
+  <summary>OpenApi Specification Example</summary>
+
+Try pasting the above json into the online SwaggerUI Editor [here](https://editor.swagger.io) to see the OpenApi specification in a more user-friendly format.
 
 ```json
 {
@@ -894,15 +923,7 @@ When booting the example application [here](https://github.com/BillyBolton/sprin
    }
 }
 ```
-
-
-
-
-## 5. Testing
-
-### Manual Inspection
-
-### Automated Testing
+</details>
 
 
 ## Example
