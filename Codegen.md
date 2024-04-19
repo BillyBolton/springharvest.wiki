@@ -1,5 +1,7 @@
 # Overview
 
+This documentation page outlines provides developers with the context required to contribute to this project, or use it within their own.
+
 ## Motivation
 
 Building (RESTful) APIs in Java Spring Boot requires many of the same components: Controllers, Services, Mappers, Repository interfaces and/or data-access objects (DAOs), data-transfer-objects (DTO), and entity models. The business logic to implement CRUD operations for each domain is similar as well. Thus, many of these components can be abstracted with parameterized dependencies so that implementing them at the concrete level can be done with minimal lines of code. This abstraction is provided by the [components submodule](https://github.com/BillyBolton/springharvest/tree/main/projects/core/components).
