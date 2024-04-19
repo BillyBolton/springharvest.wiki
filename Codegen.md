@@ -14,11 +14,11 @@ To improve the developer experience further by reducing the amount of code neces
 
 There are concerns about generating APIs based on introspecting database schemas ([ruslantalpa r/java on Reddit](https://www.reddit.com/r/java/comments/1byudbf/comment/kym3ob1/?utm_source=share&utm_medium=web3x&utm_name=web3xcss&utm_term=1&utm_content=share_button)), which is related to how this project introspects Entity models to generate code for Spring Boot components. Indeed, this coupling is an anti-pattern to the DTO pattern and could expose sensitive attributes.
 
-These concerns are addressed with plans to support generating DTO objects based on the Entity model in ways that can exclude sensitive properties. There will also be support for providing DTO objects to the code generator thereby giving full granular control to the developer. Please see [Next-Steps](#dto) for more information.
+These concerns are addressed with plans to support generating DTO objects based on the Entity model in ways that can exclude sensitive properties. There will also be support for providing DTO objects to the code generator thereby giving full granular control to the developer. Please see [Next-Steps](#next-steps) for more information.
 
 ### IDE Plugins: Code Generators
 
-There are many Spring Boot component code generators for IDE environments, as shown [here](https://plugins.jetbrains.com/plugin/22304-spring-rest-code-generator) and [here](https://plugins.jetbrains.com/plugin/14141-pkxspringbootcodegen) for IntelliJ.
+There are many Spring Boot component code generators for various IDE platforms, such as  [here](https://plugins.jetbrains.com/plugin/22304-spring-rest-code-generator) and [here](https://plugins.jetbrains.com/plugin/14141-pkxspringbootcodegen) for IntelliJ, to name a few.
 
 Although plugins like the ones mentioned above are useful to quickly spin-up end-to-end components for a domain, these plugins are also against [DRY](https://www.baeldung.com/cs/dry-software-design-principle) software design principles in how they generate identical code each time they are run. As a consequence, to obtain sufficient coverage, tests will need to be written for each domain that these plugins are executed in. This requirement slows the developer experience, and is an anti-thesis of the springharvest project at large.
 
