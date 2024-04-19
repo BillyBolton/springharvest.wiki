@@ -61,7 +61,38 @@ The Entity being annotated with `@Harvest` must already have the `@Entity` annot
 
 ## 4. Clean & Build
 
-`./gradlew :projects:codegen clean`
+`./gradlew clean build`
+
+<details>
+  <summary>Example: codegen</summary>
+
+```sh
+./gradlew :projects:core:components:codegen clean build
+```
+</details>
+
+<details>
+  <summary>Example: books-catalogue-codegen</summary>
+
+```sh
+./gradlew :projects:examples:books-catalogue-codegen clean build
+```
+</details>
+
+### Example
+
+
+
+## 5. Execute
+
+All library-based submodules are non-executable, including the `codegen` submodule.
+
+To execute the example [books-catalogue-codegen]() submodule, however, run the following gradle command:
+
+`./gradlew :projects:examples:books-catalogue-codegen bootRun -Pspring.profiles.active=postgres,liquibase`
+
+
+
 
 # Development
 
