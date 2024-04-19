@@ -13,5 +13,4 @@ A similar approach is taken for the integration tests included in this project. 
 however, when looking at the design patterns at high level, this logic can also be abstracted. Therefore, we are also shipping an integration testing framework
 to easily provide coverage for the libraries contained in this project.
 
-This project also has plans to generate code for components using only entity models, thereby reducing the amount of code a developer needs to write even
-further.
+This project also provides support to automatically generate code for Spring Boot components using only entity models, thereby reducing the amount of code a developer needs to write even further.
