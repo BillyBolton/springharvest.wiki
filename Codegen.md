@@ -397,19 +397,19 @@ public interface IAuthorCrudRepository extends ICrudRepository<AuthorEntity, UUI
 
 For brevity, the other generators will not be explained in this document, but they follow similar logic to the pseudocode above. Their respective source code can be referenced [here](https://github.com/BillyBolton/springharvest/tree/main/projects/core/codegen/src/main/java/dev/springharvest/codegen/factories), however.
 
-### Testing
+## Testing
 
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=BillyBolton_springharvest&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=BillyBolton_springharvest)
 
-#### Automated Testing
+### Automated Testing
 
-##### Integration Testing
+#### Integration Testing
 
 When this [codegen](https://github.com/BillyBolton/springharvest/blob/8d7379da738270fd2bbe5aaec6d89088c7a5fea4/projects/examples/books-catalogue-codegen/build.gradle#L5) submodule is used as a dependency in an external project, like the books-catalogue-codegen example does [here](https://github.com/BillyBolton/springharvest/blob/8d7379da738270fd2bbe5aaec6d89088c7a5fea4/projects/examples/books-catalogue-codegen/build.gradle#L5), we can write integration tests as we do with any other Spring Boot project. The AuthorCrudIT test [here](https://github.com/BillyBolton/springharvest/blob/main/projects/examples/books-catalogue-codegen/src/test/java/dev/springharvest/library/codegen/authors/AuthorCrudIT.java), for example, executes integration tests for all CRUD operations within the `Author` domain. It extends the [AbstractCrudIT](https://github.com/BillyBolton/springharvest/blob/main/projects/core/components/components-testing/src/main/java/dev/springharvest/testing/domains/integration/crud/tests/AbstractCrudIT.java) in the [components-testing](https://github.com/BillyBolton/springharvest/tree/main/projects/core/components/components-testing) submodule to implement these tests with minimal new code and with sufficient coverage. As such, since these tests can execute without error, it thereby asserts that the `@Harvest` annotation used in this project is performing as expected.
 
 Because this type of testing is transitive (i.e. testing that the codegen dependency works as expected in an external project instead of in the codegen project itself), Jacoco code coverage does not contribute these results towards coverage on the codegen submodule. This testing does quality assure against regression, however.
 
-##### Compile-Time Testing
+#### Compile-Time Testing
 
 Because the `@Harvest` uses `@Retention(RetentionPolicy.SOURCE)`, @Harvest is processed at compile time and JUnit tests are executed at runtime, a different approach to automated testing needs to be taken.
 
@@ -444,9 +444,9 @@ When we create the `JavaFileObjects` for the Entity and DTO from a `String`, we 
 
 With a single happy-path input, we are able to achieve sufficient code coverage, [as shown here](https://sonarcloud.io/code?id=BillyBolton_springharvest&selected=BillyBolton_springharvest%3Aprojects%2Fcore%2Fcodegen%2Fsrc).
 
-#### Manual Inspection
+### Manual Inspection
 
-When booting the example application [here](https://github.com/BillyBolton/springharvest/tree/main/projects/examples/books-catalogue-codegen), the user can navigate to the SwaggerUI page at [http://localhost:8080/api/docs/ui](http://localhost:8080/api/docs/ui), which uses the following OpenAPI specification at [http://localhost:8080/api/docs](http://localhost:8080/api/docs), all from a single annotation.
+When booting the [books-catalogue-codegen example](https://github.com/BillyBolton/springharvest/tree/main/projects/examples/books-catalogue-codegen) by following the [Getting-Started](#Getting-Started) instructions, the user can navigate to the SwaggerUI page at [http://localhost:8080/api/docs/ui](http://localhost:8080/api/docs/ui), which uses the following OpenAPI specification at [http://localhost:8080/api/docs](http://localhost:8080/api/docs), all from a single annotation.
 
 <details>
   <summary>OpenApi Specification Example</summary>
@@ -963,7 +963,7 @@ Try pasting the above json into the online SwaggerUI Editor [here](https://edito
 
 The [books-catalogue-codegen](https://github.com/BillyBolton/springharvest/blob/main/projects/examples/books-catalogue-codegen/src/main/java/dev/springharvest/library/codegen/domains/authors/author/models/entities/AuthorEntity.java#L28) example can be referenced to view how the annotation is used.
 
-Please note that since this example is a nested submodule for the project repository, its `build.gradle` file consumes adjacent submodules in the project as opposed to consuming the dependencies from GitHub. As such, the `build.gradle` configuration shown in this example may need changes to be used in your own project. Please reference the [Setup](https://github.com/BillyBolton/springharvest/wiki/Setup) guide for more information.
+Please note that since this example is a nested submodule for the project repository, its `build.gradle` file consumes adjacent submodules in the project as opposed to consuming the dependencies from GitHub. As such, your `build.gradle` will be configured differently when ingesting the `dev.springharvest.codegen` package [as a dependency](#2-consume). Please reference the [Getting-Started](https://github.com/BillyBolton/springharvest/wiki/Getting-Started) guide for more information.
 
 
 # Next Steps
