@@ -14,11 +14,11 @@ The [components-search](https://github.com/BillyBolton/springharvest/tree/main/p
 
 ## components-shared
 
-The [components-search]() library offers various components that are shared amongst all of the [component]() libraries.
+The [components-shared](https://github.com/BillyBolton/springharvest/tree/main/projects/core/components/components-shared) library offers various components that are shared amongst all of the [component](https://github.com/BillyBolton/springharvest/tree/main/projects/core/components) libraries.
 
 ## components-testing
 
-The [components-testing]() library offers abstract integration tests that, once extended at the concrete level, provides sufficient coverage with minimal new code. Leveraging Dockerized TestContainers and Liquibase, each test is ran under a refreshed environment of valid entities so that bloating the logic of each test is mitigated.
+The [components-testing](https://github.com/BillyBolton/springharvest/tree/main/projects/core/components/components-testing) library offers abstract integration tests that, once extended at the concrete level, provides sufficient coverage with minimal new code. Leveraging Dockerized TestContainers and Liquibase, each test is ran under a refreshed environment of valid entities so that bloating the logic of each test is mitigated.
 
 # Examples
 
