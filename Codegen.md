@@ -28,30 +28,9 @@ Although plugins like the ones mentioned above are useful to quickly spin-up end
 
 ## 1. Setup
 
-Complete the [Setup](https://github.com/BillyBolton/springharvest/wiki/Setup) guide.
+Complete the [Setup](https://github.com/BillyBolton/springharvest/wiki#getting-started) guide.
 
-## 2. Consume
-
-Ingest the `dev.springharvest.codegen` dependency with the desired version into your preferred build tool.
-
-**Maven**
-```xml
-<dependency>
-  <groupId>dev.springharvest</groupId>
-  <artifactId>codegen</artifactId>
-  <version>${version}</version>
-</dependency>
-```
-**Gradle**
-```groovy
-compileOnly "dev.springharvest:codegen:${version}"
-annotationProcessor "dev.springharvest:codegen:${version}"
-testAnnotationProcessor "dev.springharvest:codegen:${version}"
-compileOnly files("$buildDir/generated/sources/annotationProcessor/java/main")
-annotationProcessor files("$buildDir/generated/sources/annotationProcessor/java/main")
-```
-
-## 3. Annotate
+## 2. Annotate
 
 Annotate a domain's Entity model with the `@Harvest` annotation and set the applicable values for `domainContextPath`, `domainNameSingular`, `domainNamePlural`, and `parentDomainName`.
 
@@ -104,7 +83,7 @@ public class AuthorEntity extends AbstractTraceableEntity<UUID> {
 
 See [Development](#development) documentation for more information.
 
-## 4. Clean & Build
+## 3. Clean & Build
 
 `./gradlew clean build`
 
@@ -124,7 +103,7 @@ See [Development](#development) documentation for more information.
 ```
 </details>
 
-## 5. Execute
+## 4. Execute
 
 All library-based submodules are non-executable, including the `codegen` submodule.
 
