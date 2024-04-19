@@ -8,7 +8,7 @@ Building (RESTful) APIs in Java Spring Boot requires many of the same components
 
 Although the [components submodule](https://github.com/BillyBolton/springharvest/tree/main/projects/core/components) greatly improves a developer’s ability to quickly implement Spring Boot components with full CRUD functionality, the developer experience requires implementing and/or extending the interfaces and abstract classes that have been parameterized. This task can be tedious and reduce developer productivity.
 
-To improve the developer experience further by reducing the amount of code necessary to implement CRUD functionality for a domain’s Spring Boot components, the codegen project uses code generation technologies to auto implement the Controller, Service, Mapper, Repository interfaces and/or DAOs based on a domain's Entity model. It is the Entity model that typically dictates differences in the business logic, after all.
+To improve the developer experience further by reducing the amount of code necessary to implement CRUD functionality for a domain’s Spring Boot components, the codegen project uses code generation technologies to auto implement the Controller, Service, Mapper, Repository interfaces, DTOs, and/or DAOs based on a domain's Entity model. It is the Entity model that typically dictates differences in the business logic, after all.
 
 ## Community Considerations
 
