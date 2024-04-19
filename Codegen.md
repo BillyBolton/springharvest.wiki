@@ -940,3 +940,42 @@ This codegen project is in alpha and currently under active development to provi
 As such, the following features below are not yet supported but are planned for future development.
 
 For more information about these and other planned features, please visit the backlog under the [Codegen Project](https://github.com/users/BillyBolton/projects/5) linked to this GitHub repository.
+
+
+## Constraints
+
+### Naming Conventions
+
+By design, DTOs and Entities must follow the following naming convention (grammar), respectively:
+
+`{Domain}DTO`,
+
+`{Domain}Entity`,
+
+where the `Domain` could be `Book`, `Author`, `{Your desired domain}`.
+
+### Data-Transfer Objects (DTO)
+
+Data-transfer-objects (DTO) use Swagger annotations, such as `@Schema`, to generate OpenAPI specifications. An example of these annotations can be found [here](https://github.com/BillyBolton/springharvest/blob/main/projects/examples/books-catalogue/src/main/java/dev/springharvest/library/domains/authors/models/dtos/AuthorDTO.java).
+
+The metadata used within these `@Schema` annotations are difficult to generate because they are domain specific and cannot be inferred.
+
+Multiple solutions are being considered and can be tracked [here](https://github.com/BillyBolton/springharvest/issues/172).
+
+### Primary Keys
+
+Currently, only UUID typed primary keys are supported.
+
+Support for more primary key types can be tracked [here](https://github.com/BillyBolton/springharvest/issues/167).
+
+### Criteria Search Support
+
+Criteria search support is not yet available, but planned for development.
+
+This feature can be tracked [here](https://github.com/BillyBolton/springharvest/issues/176).
+
+### GraphQL Support
+
+GraphQL support is coming to the Spring Harvest project and may be implemented using annotation processing and code generation technologies. Investigation is on-going.
+
+This feature can be tracked [here](https://github.com/BillyBolton/springharvest/issues/174) and [here](https://github.com/BillyBolton/springharvest/issues/177).
