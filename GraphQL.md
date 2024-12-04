@@ -26,6 +26,7 @@
  }
 ``
 <br>
+<br/>
 ** Example of a more complex search**
 <br>
 ``
@@ -38,6 +39,7 @@
  }
 ``
 <br>
+<br>
 ** Example of a count query**
 <br>
 ``
@@ -49,6 +51,7 @@
     )
  }
 ``
+<br>
 <br>
  Aggregates are not supported in the count query Since a Count query is already an aggregate query
  The fields parameter is optional and is used to specify the fields to be returned in the response
