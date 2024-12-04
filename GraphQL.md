@@ -1,4 +1,5 @@
 **Example of a simple search**
+<br>
 ``
  searchBooks(
     filter: { and: [{ author: { pet: { name: { containsic: "ex" } } } }] } // and is optional if the list has only one Map element
@@ -24,7 +25,9 @@
     }
  }
 ``
+<br>
 ** Example of a more complex search**
+<br>
 ``
  query MyQuery {
     complexBooksSearch(filter: {title: {containsic: "lorax"}},
@@ -34,8 +37,9 @@
     )
  }
 ``
-
+<br>
 ** Example of a count query**
+<br>
 ``
  query test{
     countBooks(
@@ -45,7 +49,7 @@
     )
  }
 ``
-
+<br>
  Aggregates are not supported in the count query Since a Count query is already an aggregate query
  The fields parameter is optional and is used to specify the fields to be returned in the response
  The aggregates parameter is optional and is used to specify the fields to be aggregated
@@ -56,5 +60,6 @@
  Joins can't be used with aggregates
  Aggregates return a JSON object since the result shape is not known
 
+<br>
  Application independent part of the schema is located in the **components-expression/src/main/resources/graphql** folder
  Other Scalars can be added in the customScalars.graphqls file. Please follow the instructions in the file
